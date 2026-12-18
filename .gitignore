@@ -1,0 +1,18 @@
+# Local wallet metadata and unpublished artwork
+/addresses.json
+/brand/
+
+# Keep key material outside the workspace.
+.keys/
+keys/
+*.key
+*.pem
+*.base58*
+*keypair*.json
+*wallet*.json
+id.json
+ca.json
+mint.json
+.env
+.env.*
+!.env.example
