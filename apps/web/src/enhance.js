@@ -10,7 +10,7 @@ async function checkCoin() {
     if (state === 'live' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca)) {
       const copy = q('#copy'), pump = q('#pump');
       copy.hidden = pump.hidden = false;
-      caStatus.textContent = 'CA';
+      caStatus.textContent = 'Copy CA';
       pump.href = 'https://pump.fun/coin/' + ca;
       copy.textContent = ca;
       copy.onclick = async () => {

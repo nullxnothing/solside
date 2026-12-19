@@ -15,11 +15,24 @@ const sizes = [320, 375, 390, 430, 640, 720, 721, 768, 1024, 1280, 1440, 1920, 2
     for (const w of [390, 1440]) {
       const page = await browser.newPage({ viewport: { width: w, height: 844 } });
       const ca = '1'.repeat(44);
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: {
+          writeText: async value => { window.copiedAddress = value; },
+        } });
+      });
       await page.route('**/api/ca', route => route.fulfill({ json: { state: 'live', ca } }));
       await page.goto(root);
       await page.locator('#copy').waitFor({ state: 'visible', timeout: 4000 });
       assert.equal(await page.locator('#copy').textContent(), ca);
       assert.equal(await page.locator('#pump').getAttribute('href'), 'https://pump.fun/coin/' + ca);
+      await page.locator('#copy').click();
+      assert.equal(await page.evaluate(() => window.copiedAddress), ca);
+      assert.equal(await page.locator('#status').textContent(), 'Copied');
+      assert(await page.locator('#copy').evaluate(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getClientRects().length === 1;
+      }));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.close();
     }

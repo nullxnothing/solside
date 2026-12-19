@@ -1020,10 +1020,10 @@ figcaption,#watch,.coin {
 }
 figcaption { justify-content: space-between }
 #watch {margin:0}
-.coin { font: .875rem var(--mono); min-height:var(--s44); color:var(--copy) }
+.coin { font: .875rem var(--mono); min-height:var(--s44); color:var(--copy); row-gap:0 }
 .coin :is(button,a) { line-height:var(--s44); text-decoration: underline; overflow-wrap:anywhere }
 .coin :is(button,a):hover { color:var(--gold) }
-#copy { max-width:100%;line-height:1.4;min-height:var(--s44);user-select:all;text-align:left }
+#copy { width:100%;line-height:1.4;min-height:var(--s44);user-select:all;text-align:left;font-size:.8125rem }
 @media(max-width:720px) {
   .film {grid-template-columns:100%;padding-block:var(--s40) 100px;gap:var(--s20)}
   .film h1 {font-size:19.4vw}

@@ -96,8 +96,8 @@ function Hero() {
         <div className="coin" aria-live="polite">
           <span className="eyebrow">$SIDE</span>
           <span id="status">Checking CA</span>
-          <button id="copy" aria-label="Copy SIDE contract address" hidden />
           <a id="pump" hidden>pump.fun</a>
+          <button id="copy" title="Copy SIDE contract address" hidden />
         </div>
         </div>
         {HAS_FILM && <Recording />}
