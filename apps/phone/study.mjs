@@ -18,7 +18,10 @@ const play = get('play'),
   close = get('close'),
   home = get('homeKey');
 const toolbar = [play, compare, close, home];
-let state = initial,
+let state =
+    new URLSearchParams(location.search).get('view') === 'home'
+      ? transition(initial, 'home')
+      : initial,
   track,
   frames,
   displayed = -1,
@@ -27,17 +30,34 @@ let state = initial,
 const sampleTime = () => track.anchor / track.fps;
 const isHome = () => state.mode === 'home' && !state.original;
 
+// Home is held at frame 310. Keep the six unmodified app faces as scenery.
+// Centers and radii are in the pinned 1904 x 1040 recording.
+const retained = {
+  telegram: [1148, 463, 28],
+  camera: [1149, 538, 28],
+  phone: [1391, 457, 29],
+  'magic-eden': [1150, 614, 28],
+  assistant: [1151, 691, 28],
+  settings: [1232, 691, 28],
+};
+
+function drawHome() {
+  for (const tile of document.querySelectorAll('#home [data-icon]')) {
+    const [cx, cy, r] = retained[tile.dataset.icon];
+    tile
+      .getContext('2d')
+      .drawImage(film.canvas, cx - r, cy - r, 2 * r, 2 * r, 0, 0, tile.width, tile.height);
+  }
+}
+
 function resize() {
   const { scale, left, top } = framing(viewport.clientWidth, viewport.clientHeight, zoom);
   scene.style.transform = 'translate(' + left + 'px,' + top + 'px) scale(' + scale + ')';
 }
 new ResizeObserver(resize).observe(viewport);
 
-// The underlying recording cycles through different highlighted icons.
-// Pause on a single known home selection whenever the icon row is visible.
 function visibility() {
-  screen.hidden =
-    state.original || !frames[displayed] || (isHome() && displayed + track.start !== track.anchor);
+  screen.hidden = state.original || !frames[displayed];
 }
 
 // Present the actual frame and its matching controls in a single browser paint.
@@ -49,6 +69,7 @@ function present(time) {
   const view = frames[index];
   if (!view) return;
   film.drawImage(video, 0, 0);
+  if (index + track.start === track.anchor) drawHome();
   screen.style.transform = view.matrix;
   for (let i = 0; i < lights.length; i++) {
     const samples = view.panes[i];
@@ -79,6 +100,8 @@ function paint(focus = false) {
   if (onHome) {
     video.pause();
     if (Math.abs(video.currentTime - sampleTime()) > 0.01) video.currentTime = sampleTime();
+    // Keep the last app covering the old tiles until the Home frame is ready.
+    if (displayed + track.start !== track.anchor) return;
   }
   get('app').hidden = onHome;
   get('home').hidden = !onHome;
@@ -241,7 +264,10 @@ async function start() {
   resize();
   present(video.currentTime);
   paint();
-  video.onseeked = () => present(video.currentTime);
+  video.onseeked = () => {
+    present(video.currentTime);
+    if (isHome()) paint(true);
+  };
   video.requestVideoFrameCallback(frame);
   connect();
 }

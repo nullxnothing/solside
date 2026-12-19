@@ -31,7 +31,7 @@ Use the running lane if present. Otherwise the dev command builds and starts a l
 
 ## Private phone preview
 
-Open [the held phone](http://127.0.0.1:4173/phone/) on the running lane. The apps are interactive over a local gameplay recording. Use **Home** or press the captured lower bezel to see the three proposed tiles. Click or tap a tile, or move with arrows and select with Enter. Escape backs out. Standard gamepads use the D-pad or left stick and A/B. **Original** toggles the untouched capture. **Play clip** follows the hand, and **Close-up** enlarges the display. Home pauses on the measured selection frame.
+Open [Wallet](http://127.0.0.1:4173/phone/) or the [Home grid](http://127.0.0.1:4173/phone/?view=home) on the running lane. The middle row opens interactive mockups over a local gameplay recording. The other six icons are visual references. Return with **Home** or press the captured lower bezel. Click or tap a Solside tile, or move with arrows and select with Enter. Escape backs out. Standard gamepads use the D-pad or left stick and A/B. **Original** toggles the untouched capture, including the legacy icons. **Play clip** follows the hand, and **Close-up** enlarges the display. Home pauses on the measured selection frame.
 
 The private reference and generated coordinates are ignored. With the original copy in `.local/phone/drive.mp4`, rebuild the track using `heavy py scripts/phone-track.py` with Python 3.11+, OpenCV and NumPy. The source location is recorded privately in `.local/paths.md`. Run `heavy npm run test:phone` against the lane with an H.264-capable Chromium. Local screenshots go to `.local/phone/check`. See [phone research](docs/RESEARCH.md#phone-fit-and-extension-options-december-18-denver) before considering any real runtime.
 

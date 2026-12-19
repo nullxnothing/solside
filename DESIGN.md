@@ -8,7 +8,9 @@ Keep the responsive gold coupe bottom right, selectable Jersey 10 title, Inter c
 
 ## Recorded phone study
 
-The owner requested “design them inside this actual phone so it feels natural” on December 18. Use the original held phone, frame 310 of the private in-car recording, as the composition reference. Keep the actual clock, temperature, bezel and hand. Only the three proposed apps and their labels change on Home. The ring follows one selection. Back returns to the last row or app. The original HUD is part of the recording.
+The owner requested “design them inside this actual phone so it feels natural” on December 18. Use the original held phone, frame 310 of the private in-car recording, as the composition reference. Keep the actual clock, temperature, bezel and hand. The ring follows one selection. Back returns to the last row or app. The original HUD is part of the recording.
+
+On December 18 the owner requested removing the three pictured tiles and Jupiter and Solscan. Keep DexScreener, Pump.fun, FOMO, Jupiter and Solscan off the mockup Home screen. Use a three-by-three grid with Telegram, Camera and Phone above Wallet, Trade and Launch, then Magic Eden, the assistant and Settings. Only the middle row is interactive. Original always shows the untouched recording.
 
 The 345 × 603 CSS surface keeps the recorded status strip. At 2x the design raster is 690 × 1206. Use the coupe, twin palms, dark palette, Inter, Jersey and Plex from the supplied site. Share the [sample rows](apps/web/src/pages.mjs) across both surfaces. Keep playback and comparison controls outside the footage. No new device frame, game logo, synthetic game data or public capture assets.
 

@@ -80,9 +80,14 @@ try {
     page.on('console', (m) => {
       if (m.type() === 'error') errors.push(m.text());
     });
-    const res = await page.goto(url);
+    const startOnHome = w === 1440 || w === 390;
+    const res = await page.goto(startOnHome ? url + '?view=home' : url);
     assert.ok(res.ok() && res.headers()['content-security-policy'].includes("media-src 'self'"));
     await page.waitForSelector('#screen');
+    if (startOnHome) {
+      assert.ok(await page.locator('#home').isVisible());
+      await page.locator('#home [data-open="0"]').click();
+    }
     await page.evaluate(() => document.fonts.ready);
     const click = (selector) =>
       mobile ? page.locator(selector).tap() : page.locator(selector).click();
@@ -115,6 +120,8 @@ try {
         if (glass.offsetWidth !== 345 || glass.offsetHeight !== 603) bad.push('logical viewport');
         if (r.top < 0 || r.bottom > main.bottom || r.left < 0 || r.right > main.right)
           bad.push('glass');
+        const viewport = document.querySelector('main');
+        if (viewport.scrollLeft || viewport.scrollTop) bad.push('shifted recording');
         if (
           document.documentElement.scrollWidth > innerWidth ||
           document.documentElement.scrollHeight > innerHeight
@@ -166,11 +173,46 @@ try {
     await snap('wallet');
     await click('#bezel');
     assert.ok(await visible('#home'));
+    const grid = await page.locator('#home').evaluate((el) => {
+      const cells = [...el.querySelectorAll('[data-icon], [data-open]')];
+      return cells.map((tile) => [
+        tile.dataset.icon || tile.getAttribute('aria-label'),
+        tile.parentElement.offsetTop,
+        tile.offsetLeft,
+      ]);
+    });
+    assert.deepEqual(
+      grid.map(([name]) => name),
+      [
+        'telegram',
+        'camera',
+        'phone',
+        'Open Wallet',
+        'Open Trade',
+        'Open Launch',
+        'magic-eden',
+        'assistant',
+        'settings',
+      ],
+    );
+    assert.equal(new Set(grid.map(([, y]) => y)).size, 3);
+    assert.equal(new Set(grid.map(([, , x]) => x)).size, 3);
+    assert.equal(await page.locator('#home button:visible').count(), 3);
+    assert.match(await value('.brand'), /Mockup on recorded gameplay/);
     await snap('home');
     await click('#compare');
     assert.ok(!(await visible('#screen')));
     await snap('original');
     await click('#compare');
+    if (mobile) {
+      await click('#home [data-open="2"]');
+      await click('#play');
+      await page.waitForFunction(() => document.querySelector('video').currentTime > 15.85);
+      await click('#homeKey');
+      await page.waitForSelector('#home');
+      assert.equal(await value('#caption'), 'Launch');
+      await fit();
+    }
     await click('#home [data-open="1"]');
     assert.equal(await value('#title'), 'Trade');
     await fit();
@@ -232,6 +274,8 @@ try {
           document.querySelector('video').paused &&
           document.querySelector('video').currentTime === 15.5,
       );
+      assert.ok(await visible('#screen'));
+      await page.waitForSelector('#home');
       await click('#home [data-open="2"]');
       assert.equal(await value('#title'), 'Launch');
       await page.evaluate(() => {

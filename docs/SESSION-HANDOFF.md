@@ -34,6 +34,12 @@ The first version at `6f32a7a` fit the glass corners but replaced every pixel be
 
 The private comparisons are `.local/phone/glass-before.png`, `glass-reference.png` and `glass-after.png`. Full design check on the study exited 0, no locked findings, report in `.design/review/2026-12-19T00-40-34-585Z`. The Inter advisory stays subordinate to the picked type. Syntax checks, `heavy npm run build`, `heavy npm test` (22 tests), `heavy npm run test:phone` (seven sizes, color checks on five frames) and `heavy npm run test:browser` (13 widths) all exited 0. The light estimate is specific to this recording. It cannot prove engine shading, physical display latency or game compatibility.
 
+### Home grid, December 18
+
+The [Home mockup](http://127.0.0.1:4173/phone/?view=home) omits DexScreener, Pump.fun, FOMO, Jupiter and Solscan. Frame 310 supplies the six decorative icons and status area. CSS reconstructs the wallpaper under the grid. Only Wallet, Trade and Launch in the middle row open demos. A seek back to Home holds the previous app until the anchor is ready. Original shows the untouched clip. No game files changed. Engine rendering and physical controller input remain unverified.
+
+Compare `.local/phone/tiles-before.png` and `.local/phone/tiles-after.png`. The design check on both entries exited 0 with no locked findings (`.design/review/2026-12-19T00-49-16-839Z/report.json`). `heavy npm run build`, `heavy npm run test` (22 tests), `heavy npm run test:phone` (seven widths, including return during playback) and `heavy npm run test:browser` (13 widths) exited 0. For the previous grid use local revision `04e6bdf` in a clean checkout.
+
 ## Verification
 
 All 54 entries in the supplied checksum list matched. In a disposable copy, `heavy npm ci`, `heavy npm run build`, `heavy npm test` and `heavy node browser-check.cjs` exited 0. The rebuilt standalone file matched the staged HTML by SHA-256. Browser rasterization differed slightly from the supplied PNGs. The originals were preserved.

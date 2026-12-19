@@ -67,7 +67,8 @@ main {
   display: grid;
   place-items: center;
   position: relative;
-  overflow: hidden;
+  /* Focusing a tile must never scroll the cropped recording sideways. */
+  overflow: clip;
   isolation: isolate;
 }
 #status {
@@ -309,16 +310,68 @@ nav button:active {
   color: var(--paper);
 }
 #home {
-  filter: brightness(0.95) contrast(0.94);
+  --tile: 54px;
+  --tile-gap: var(--s44);
+  --first-row: 194px;
+  --pitch: calc(var(--tile) + var(--tile-gap));
 }
+/* The old icons are part of the recording. Continue the two wallpaper curves
+   just through the launcher grid, leaving the real status and reminder intact. */
+.wallpaper {
+  position: absolute;
+  inset: 156px 0 112px;
+  background:
+    radial-gradient(
+      ellipse 250px 248px at -76px 221px,
+      #729b73 28%,
+      #4f6d4e 75%,
+      #616953 96%,
+      #829579 98%,
+      #82977a 99%,
+      transparent 100%
+    ),
+    linear-gradient(
+      155deg,
+      transparent 285px,
+      #495d41 293px,
+      #9c9d76 297px,
+      #9b9b75 318px,
+      transparent 344px
+    ),
+    linear-gradient(27deg, transparent 382px, #919780 396px, #7f8978),
+    linear-gradient(152deg, #7e7064, #626650 26%, #677c58 52%, #556647 67%, #858760);
+  mask-image:
+    linear-gradient(to right, transparent, black 32px, black calc(100% - 32px), transparent),
+    linear-gradient(to bottom, transparent, black 28px, black calc(100% - 36px), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.recorded,
 .icons {
   position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: max-content;
   display: flex;
-  gap: 8px;
-  top: 258px;
-  left: 106px;
-  /* Match the softer edges of the neighboring icons in this capture. */
-  filter: blur(0.45px);
+  gap: var(--tile-gap);
+}
+.recorded {
+  pointer-events: none;
+}
+.recorded.top {
+  top: var(--first-row);
+}
+.recorded.bottom {
+  top: calc(var(--first-row) + 2 * var(--pitch));
+}
+.recorded canvas {
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 50%;
+}
+.icons {
+  top: calc(var(--first-row) + var(--pitch));
+  filter: brightness(0.95) contrast(0.94) blur(0.45px);
 }
 #bezel {
   position: absolute;
@@ -336,9 +389,8 @@ nav button:active {
   background: #fff7e233;
 }
 .icons button {
-  width: 62px;
-  height: 62px;
-  border: 4px solid #676b55;
+  width: var(--tile);
+  height: var(--tile);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -347,22 +399,21 @@ nav button:active {
   position: relative;
 }
 .icons button:nth-child(2) {
-  border-color: #626d53;
   background: #20222a;
   color: #a3efba;
 }
-.icons button:nth-child(2)::after {
+.recorded::after {
   content: '';
   position: absolute;
   top: 0;
   left: 2px;
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
-  background: #e03823;
+  background: #d43c2a;
+  filter: blur(0.6px);
 }
 .icons button:nth-child(3) {
-  border-color: #5f6d50;
   background: #d23d35;
   color: var(--paper);
 }
@@ -374,7 +425,7 @@ nav button:active {
 .icons button:hover,
 .icons button:focus-visible {
   outline: 2px solid var(--paper);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 .icons button:active {
   background: var(--paper);

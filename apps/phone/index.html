@@ -33,6 +33,12 @@
         <canvas id="film" width="1904" height="1040" aria-hidden="true"></canvas>
         <div id="screen">
           <div id="home" hidden>
+            <div class="wallpaper" aria-hidden="true"></div>
+            <div class="recorded top" aria-hidden="true">
+              <canvas width="56" height="56" data-icon="telegram"></canvas>
+              <canvas width="56" height="56" data-icon="camera"></canvas>
+              <canvas width="56" height="56" data-icon="phone"></canvas>
+            </div>
             <div class="icons" aria-label="Solside apps">
               <button data-open="0" aria-label="Open Wallet">
                 <svg aria-hidden="true"><use href="#wallet" /></svg>
@@ -44,7 +50,12 @@
                 <svg aria-hidden="true"><use href="#launch" /></svg>
               </button>
             </div>
-            <span id="caption"></span>
+            <div class="recorded bottom" aria-hidden="true">
+              <canvas width="56" height="56" data-icon="magic-eden"></canvas>
+              <canvas width="56" height="56" data-icon="assistant"></canvas>
+              <canvas width="56" height="56" data-icon="settings"></canvas>
+            </div>
+            <h1 id="caption"></h1>
           </div>
           <section id="app" aria-labelledby="title">
             <header class="pane">
@@ -81,9 +92,8 @@
     </main>
     <footer>
       <div class="brand">
-        <img src="assets/twins.webp" alt="" width="40" height="40" />Solside<span
-          >Recorded gameplay</span
-        >
+        <img src="assets/twins.webp" alt="" width="40" height="40" />Solside
+        <span>Mockup on recorded gameplay</span>
       </div>
       <div class="tools" role="group" aria-label="Preview controls">
         <button id="homeKey" disabled>Home</button>
