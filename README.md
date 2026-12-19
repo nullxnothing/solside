@@ -1,8 +1,8 @@
 # Solside City
 
-[![A gold coupe parked beside the Solside skyline at night](apps/web/assets/city-1620.webp)](https://solside.city/)
+**[Install the game](#game-installation)** · [Try the solo getaway](https://solside.city/#getaway) · [Watch the phone test](https://solside.city/) · [Explore the phone](https://solside.city/#phone) · [FAQ](https://solside.city/#faq) · [@solsidecity on X](https://x.com/solsidecity)
 
-**[Try the solo getaway](https://solside.city/#getaway)** · [Watch the phone test](https://solside.city/) · [Explore the phone](https://solside.city/#phone) · [FAQ](https://solside.city/#faq) · [@solsidecity on X](https://x.com/solsidecity)
+[![A gold coupe parked beside the Solside skyline at night](apps/web/assets/city-1620.webp)](https://solside.city/)
 
 Solside is an independent multiplayer city project for GTA VI. Picture picking up a friend, handing them the keys and riding along as they drive across town. Our first goal is for both players to see the same car, the same driver and the same street.
 
@@ -18,10 +18,62 @@ Solside’s official $SIDE mint address on Solana is
 
 Disregard the retired address in older versions of this README. You don’t need $SIDE to play.
 
+## Game installation
+
+**Solside multiplayer is in development.** There’s no public Solside server or standalone game download yet. The [solo getaway](https://solside.city/#getaway) runs in your browser. No wallet or token is required.
+
+[Windows multiplayer setup](#set-up-multiplayer-on-windows) · [Console installation](#install-gta-vi-on-console) · [Local test package](#revived-mp-for-windows)
+
+### Install GTA VI on console
+
+[Rockstar lists PS5 and Xbox Series X|S](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions) for the base game. Sign in with the account that owns the game. If you bought a boxed copy, redeem the enclosed download code on that account first.
+
+| Console | How to install |
+| --- | --- |
+| [PlayStation 5](https://www.playstation.com/en-us/games/grand-theft-auto-vi/) | From Games home, open **Game Library** → **Your Collection** → **Grand Theft Auto VI** → **Download**. |
+| [Xbox Series X\|S](https://www.xbox.com/en-us/games/grand-theft-auto-vi) | Open **My games & apps** → **See all** → **Full library** → **Owned games**. Select **Grand Theft Auto VI**, then **Install**. |
+
+Let the download and updates finish, then start the game from your library. The Windows launcher below runs separately.
+
+### Set up multiplayer on Windows
+
+ReVIved-MP is the third-party launcher we’re testing. **It contains no GTA VI game files.** Its [installation guide](https://docs.revive.mp/getting-started/installation/) requires Windows 10 or 11, a compatible game runtime and your own authorized copy of the game that can already reach free roam. A console purchase alone won’t set this up on Windows.
+
+**Starting from scratch?** As of December 19, 2026, GitHub [blocks the larp repository](https://github.com/github/dmca/blob/master/2026/12/2026-12-15-take-two.md) linked by ReVIved-MP. We haven’t verified a clean Windows game install. You can still [install and verify the Solside test package](#revived-mp-for-windows) without selecting a game.
+
+**Already reaching free roam on Windows?** These [ReVIved-MP steps](https://docs.revive.mp/getting-started/quick-start/) apply to a compatible installation and server you’re authorized to use. Check the [platform requirements](docs/RESEARCH.md#permission-comes-first) first.
+
+1. **Check the game first.** Reach free roam in story mode, close the game and back up your saves. Use a separate test installation.
+2. **[Download the Windows ZIP](https://github.com/ReVIvedMP/ReVIved-MP/releases/download/v0.1.173-l4.1.22/ReVIved-0.1.173-L4.1.22-Multiplayer-Windows.zip).** Use [ReVIved-MP 0.1.173 with Launcher 4.1.22](https://github.com/ReVIvedMP/ReVIved-MP/releases/tag/v0.1.173-l4.1.22). The launcher, client mod and server are unsigned. Check the ZIP before opening it.
+3. **Extract the entire ZIP.** In File Explorer choose **Extract All**. Open the extracted `ReVIved-0.1.173` folder and start `ReVIved-Launcher.exe`. Keep its companion files beside it.
+4. **Check Settings → Game.** Confirm the launcher detected your test runtime. If needed, select that runtime’s folder. For larp, it contains `series-s.cmd` and `bin\larp.exe`. If the game can’t reach free roam, stop here.
+5. **Connect to your host.** Open **Servers** → **Direct connect**, enter the address and port your host supplied, then select **JOIN**. Sign in to ReVIved-MP if you want to browse its public server list. The launcher applies the mod and shows connection progress.
+
+<details>
+<summary>Check the Windows ZIP in PowerShell</summary>
+
+Open PowerShell in the folder where you saved the ZIP.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\ReVIved-0.1.173-L4.1.22-Multiplayer-Windows.zip').Hash
+```
+
+Expected SHA-256 for this release
+
+```text
+9C5CCB9551722B0BC7AFA2EC522544CAE678ECB943F01DEA9EAAD1FAE6F30760
+```
+
+Stop if the result differs. A match confirms you have the same archive we checked. It doesn’t establish that the software is safe.
+
+</details>
+
+**Why doesn’t `127.0.0.1:7777` connect?** That address points back to your own PC. It works only while a local server is listening there. It won’t connect you to someone else’s game. Solside’s phone screens and sample wallet are separate from ReVIved-MP.
+
 ## Take a one-minute tour
 
 1. **Open [solside.city](https://solside.city/).** Press **Solside FM** if you want music while you explore.
-2. **Choose Explore the phone.** In **Wallet**, a deposit of 2 SOL, 0.65 from Nova and a payment of 0.15 to Rio leave you with 2.50 SOL. SOL is the currency in this example.
+2. **Choose Phone demo.** In **Wallet**, a deposit of 2 SOL, 0.65 from Nova and a payment of 0.15 to Rio leave you with 2.50 SOL. SOL is the currency in this example.
 3. **Switch to Trade.** Compare the amount you’d pay with what you’d receive. The last line shows the fee.
 4. **Select Launch.** Read the draft for Bay Drive. The name and ticker stay on the screen.
 
@@ -76,27 +128,35 @@ Vercel builds the website from `apps/web` and serves the checked files in `dist`
 
 </details>
 
-<a name="revived-mp-for-windows"></a>
-<details>
-<summary><strong>ReVIved-MP for Windows</strong></summary>
+### ReVIved-MP for Windows
 
-The portable package is separate from the website and simulator. It includes Launcher 4.1.22 and a two-seat server for tests on one PC. No game, mods from other installations, accounts, updater, public listing, firewall rule or scheduled task are installed. Leave the game folder unset pending the [platform checks](docs/RESEARCH.md#permission-comes-first). The phone and economy fixtures stay out of this package.
+**Optional local test package.** Verify the launcher files and Solside’s two-seat local server configuration without starting the launcher, game or server. For regular player setup, follow [Game installation](#game-installation).
 
-Use PowerShell 7.4+ from the checkout. On a fresh machine, download the [pinned upstream release](https://github.com/ReVIvedMP/ReVIved-MP/releases/tag/v0.1.173-l4.1.22) once. Skip the download if the file is present.
+1. Install [PowerShell 7.4 or later](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows). You can check your version with `$PSVersionTable.PSVersion`.
+2. [Download the Solside source ZIP](https://github.com/nullxnothing/solside/archive/refs/heads/main.zip) and extract it to a local drive. Open the folder containing `README.md`, `configs` and `scripts`.
+3. Put the [ReVIved-MP Windows ZIP](https://github.com/ReVIvedMP/ReVIved-MP/releases/download/v0.1.173-l4.1.22/ReVIved-0.1.173-L4.1.22-Multiplayer-Windows.zip) beside `README.md`. **Keep this second ZIP compressed** and leave its filename unchanged.
+4. Open PowerShell 7 in that folder. Review the [installer](scripts/Install-ReVIved.ps1), then run these commands in order.
 
 ```powershell
-gh release download v0.1.173-l4.1.22 --repo ReVIvedMP/ReVIved-MP --pattern ReVIved-0.1.173-L4.1.22-Multiplayer-Windows.zip --dir .local/releases
-pwsh -NoProfile -File scripts/Install-ReVIved.ps1
-pwsh -NoProfile -File scripts/Install-ReVIved.ps1 -VerifyOnly
+$package = '.\ReVIved-0.1.173-L4.1.22-Multiplayer-Windows.zip'
+pwsh -NoProfile -File .\scripts\Install-ReVIved.ps1 -Archive $package
+pwsh -NoProfile -File .\scripts\Install-ReVIved.ps1 -Archive $package -VerifyOnly
 ```
 
-The installer verifies the release and all package hashes, writes an allowlist under local app data in `Solside/ReVIvedMP/0.1.173-L4.1.22` and leaves downloaded executables marked as internet files. A previously installed version is checked without overwriting it. Verification expects a pristine folder, including empty profile and save directories. It does not start anything. Treat the unsigned binaries as untrusted.
+**Success** means both commands print `Verified portable ReVIved-MP` followed by the install path and `No game selected. No processes started.` Paste `%LOCALAPPDATA%\Solside\ReVIvedMP\0.1.173-L4.1.22` into File Explorer to see the launcher and the `server` folder. Leave the game folder unset for this check.
+
+The script checks the ZIP and its internal manifest before installing selected files. Keep the original ZIP for repeat checks. An existing installation is verified in place. It leaves your saves and launcher settings alone.
+
+| If you see | What to check |
+| --- | --- |
+| `pwsh` is unrecognized | Install PowerShell 7 and reopen the terminal. |
+| ZIP missing or `Release SHA-256 mismatch` | Check the folder, exact filename and [pinned release](https://github.com/ReVIvedMP/ReVIved-MP/releases/tag/v0.1.173-l4.1.22). A different version will fail verification. |
+| `Linked path refused` | Extract the source and put the ZIP in an ordinary folder on a fixed local drive. |
+| `Unexpected file` or `Installed file mismatch` | Stop and preserve the folder. The check expects the original files and empty profile and save folders. |
 
 [Graphics](configs/graphics.json) records the RTX 5060 test choices for a future supported client. This is a Solside settings record. It has no effect on the launcher or GPU. [Benchmark evidence](docs/BENCHMARKS.csv) distinguishes renderer FPS from SDK output. See the [handoff](docs/SESSION-HANDOFF.md) for the isolated server test and remaining limits.
 
-The [saved server](configs/launcher.toml) points ReVIved’s join form and Solside favourite at the [local host](configs/revived-server.toml). The address `127.0.0.1` always means the computer you’re using. Friends on other PCs can’t join it. This file was installed separately on the development PC. Preserve any existing launcher settings elsewhere.
-
-</details>
+The [launcher template](configs/launcher.toml) sets the Solside favourite to match the [local server](configs/revived-server.toml). The installer leaves `%APPDATA%\ReVIved\launcher.toml` untouched. Preserve any existing profile.
 
 <a name="where-to-work"></a>
 <details>

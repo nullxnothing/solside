@@ -1,5 +1,11 @@
 # Solside handoff, December 19, 2026 (Denver)
 
+## Game installation guide, December 19
+
+The public [game installation guide](../README.md#game-installation) separates console downloads, ReVIved-MP’s instructions for existing compatible Windows setups and the local package check. The Windows steps come from the upstream [installation guide](https://docs.revive.mp/getting-started/installation/) and [quick start](https://docs.revive.mp/getting-started/quick-start/). The larp repository referenced by upstream returned HTTP 451. No clean Windows game installation, live join or public Solside server was verified.
+
+The public source archive and pinned Windows ZIP downloaded without a GitHub login. The package digest matched the release. Both documented installer modes passed from the extracted source against the existing local package and preserved all eight file timestamps. No executable from the ZIP was started. When changing versions, recheck the player links, ZIP filename, archive digest and installer together. Reverting the guide changes affects only documentation.
+
 ## December 19 release
 
 The owner requested a public repository, the official $SIDE mint in the README, a link from How to join and publication of the edited phone test and server-side watcher. This supersedes the earlier private repository and static-only release instructions. Keep the original recordings, wallet files and watcher configuration out of source control. The solo getaway is scripted. A two-player session still needs verification.
