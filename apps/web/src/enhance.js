@@ -3,6 +3,32 @@ const q = (s) => document.querySelector(s),
 const menu = q('.menu'),
   nav = q('nav'),
   access = q('dialog');
+const caStatus = q('#status');
+async function checkCoin() {
+  try {
+    const {state, ca} = await (await fetch('/api/ca', {signal: AbortSignal.timeout(8000)})).json();
+    if (state === 'live' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca)) {
+      const copy = q('#copy'), pump = q('#pump');
+      copy.hidden = pump.hidden = false;
+      caStatus.textContent = 'CA';
+      pump.href = 'https://pump.fun/coin/' + ca;
+      copy.textContent = ca;
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(ca);
+          caStatus.textContent = 'Copied';
+        } catch {
+          caStatus.textContent = 'Select to copy';
+        }
+      };
+      return;
+    }
+    caStatus.textContent = state === 'tba' ? 'CA pending' : 'CA unavailable';
+  } catch { caStatus.textContent = 'CA unavailable'; }
+  setTimeout(checkCoin, 12000);
+}
+if (location.protocol !== 'file:') checkCoin();
+else caStatus.textContent = 'Offline';
 function showMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
@@ -28,7 +54,101 @@ q('[data-access]').onclick = () => access.showModal();
 access.onclick = (e) => {
   if (e.target === access || e.target.closest('a')) access.close();
 };
+// One local reaction run. The navigator and BAY are scripted, and times live
+// only in this page. No session, game server or price feed is involved.
+const turns = [
+  [['Uptown', 'Canal'], ['Go uptown.', 'Follow the canal.']],
+  [['Bridge', 'Tunnel'], ['Tunnel’s blocked. Take the bridge.', 'Bridge is up. Take the tunnel.']],
+  [['Docks', 'Park'], ['Cut through the docks.', 'Go through the park.']],
+];
+const legs = all('[data-leg]'),
+  stops = all('.streets > circle'),
+  tag = q('#tag'),
+  plate = q('.plate'),
+  start = q('#start'),
+  roads = all('[data-road]'),
+  progress = q('#progress'),
+  caller = q('#caller'),
+  cue = q('#cue');
+let turn, route, started, misses, crew, best = Infinity;
+tag.onfocus = () => tag.select();
+tag.oninput = () => tag.setCustomValidity('');
+tag.onkeydown = e => {
+  if (e.key === 'Enter' && !e.isComposing) start.click();
+};
+function driveTo(stop) {
+  const { cx, cy } = stops[stop];
+  q('#driver').setAttribute('transform', 'translate(' + cx.baseVal.value + ' ' + cy.baseVal.value + ')');
+  legs.forEach((leg, i) => leg.classList.toggle('next', stop === i));
+}
+function callTurn() {
+  const [names, calls] = turns[turn];
+  route = Math.random() < 0.5 ? 0 : 1;
+  progress.textContent = 'Turn ' + (turn + 1) + ' / ' + turns.length;
+  cue.textContent = calls[route];
+  roads.forEach((road, i) => {
+    road.textContent = names[i];
+    road.hidden = false;
+  });
+}
+driveTo(0);
+start.onclick = () => {
+  if (!/^[a-z0-9]{1,6}$/i.test(tag.value)) {
+    tag.setCustomValidity('Use one to six letters A to Z or numbers.');
+    tag.reportValidity();
+    return;
+  }
+  crew = tag.value.toUpperCase();
+  plate.hidden = true;
+  turn = misses = 0;
+  all('[data-leg] path').forEach(path => path.removeAttribute('class'));
+  driveTo(0);
+  start.hidden = true;
+  caller.textContent = 'Navigator / Rio';
+  callTurn();
+  roads[0].focus({ preventScroll: true });
+  started = performance.now();
+};
+roads.forEach((button, choice) => {
+  button.onclick = () => {
+    const miss = choice !== route;
+    if (miss) misses++;
+    legs[turn].children[choice].setAttribute('class', miss ? 'taken detour' : 'taken');
+    driveTo(++turn);
+    if (turn < turns.length) {
+      caller.textContent = miss ? 'Detour +3s / Rio' : 'Clear / Rio';
+      callTurn();
+      return;
+    }
+    const score = (performance.now() - started) / 1000 + 3 * misses;
+    best = Math.min(score, best);
+    progress.textContent = 'Best ' + best.toFixed(2) + 's';
+    caller.textContent = misses ? 'Marina / +' + 3 * misses + 's in detours' : 'Marina / Clean run';
+    cue.textContent = crew + ' finished in ' + score.toFixed(2) + 's.';
+    roads.forEach(road => road.hidden = true);
+    plate.hidden = false;
+    start.textContent = 'Run again';
+    start.hidden = false;
+    start.focus({ preventScroll: true });
+  };
+});
 const tabs = all('[data-tab]');
+const clip = q('video');
+if (clip) {
+  const watch = q('#watch');
+  const sync = () => {
+    watch.lastElementChild.textContent = clip.paused ? 'Play footage' : 'Pause footage';
+    watch.setAttribute('aria-pressed', String(!clip.paused));
+  };
+  watch.onclick = () => {
+    if (clip.paused) {
+      clip.play().catch(() => watch.lastElementChild.textContent = 'Retry video');
+    } else clip.pause();
+  };
+  clip.onplay = clip.onpause = sync;
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) clip.pause(); }).observe(clip);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clip.pause(); });
+}
 function activate(b) {
   q('.mobile-detail').textContent = b.querySelector('.detail').textContent;
   tabs.forEach((t) => {

@@ -1,4 +1,10 @@
-# Solside handoff, December 18, 2026 (Denver)
+# Solside handoff, December 19, 2026 (Denver)
+
+## December 19 release
+
+The owner requested a public repository, the official $SIDE mint in the README, a link from How to join and publication of the edited phone test and server-side watcher. This supersedes the earlier private repository and static-only release instructions. Keep the original recordings, wallet files and watcher configuration out of source control. The solo getaway is scripted. A two-player session still needs verification.
+
+Run the README checks and check the production homepage, clip playback, dialog links and `/api/ca`. The function checks finalized data and only returns the matching mint after verification. A local build works without the approved media exports and server bundle. For rollback restore the last verified production deployment.
 
 ## First website release and launcher settings, December 18 (Denver)
 

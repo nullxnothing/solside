@@ -2,11 +2,19 @@
 
 [![A gold coupe parked beside the Solside skyline at night](apps/web/assets/city-1620.webp)](https://solside.city/)
 
-**[Explore the phone](https://solside.city/#phone)** · [solside.city](https://solside.city/) · [FAQ](https://solside.city/#faq)
+**[Try the solo getaway](https://solside.city/#getaway)** · [Watch the phone test](https://solside.city/) · [Explore the phone](https://solside.city/#phone) · [FAQ](https://solside.city/#faq)
 
 Solside is an independent multiplayer city project for GTA VI. Picture picking up a friend, handing them the keys and riding along as they drive across town. Our first goal is for both players to see the same car, the same driver and the same street.
 
-**The phone demo is open. The city is still in development.** You can try the website on a phone or computer. You don’t need a game download, account or wallet.
+**Play the solo getaway in your browser.** Pick a plate, follow Rio’s calls and make it to the marina. Multiplayer is in development. You don’t need a game download, account or wallet.
+
+## Official $SIDE coin
+
+Solside’s official $SIDE mint address on Solana is
+
+`SoLsi5VTyaCmDGvBtQzYxSLtd6ALg7BJEuazJgMToRt`
+
+[Check the address on Solana Explorer](https://explorer.solana.com/address/SoLsi5VTyaCmDGvBtQzYxSLtd6ALg7BJEuazJgMToRt). The [website](https://solside.city/) checks the mint and creator before showing a pump.fun link. You don’t need $SIDE to play.
 
 ## Take a one-minute tour
 
@@ -24,7 +32,7 @@ There’s no public server or opening date yet. The **How to join** button on th
 | What you might see | What it means |
 | --- | --- |
 | Phone on the website | An interactive preview you can use today. |
-| Phone in a driving clip | A private mockup over recorded gameplay. |
+| Phone in the driving clip | An earlier single-player recording showing Solana stats, DEX Screener and a pump.fun draft. |
 | Solside in ReVIved-MP | A saved address for a local server on the same PC. Two players still need to join and verify that they see the same world. |
 
 The next test is a car ride. Two people try the driver’s door at once. One gets the wheel and the other takes the passenger seat. They swap seats, then one disconnects and comes back. Both players should still agree about who’s driving.
@@ -62,7 +70,7 @@ heavy npm run test:qr
 
 Start the shared preview with `lane dev solside` if needed. The browser checks use an installed Chromium or `SOLSIDE_CHROME`. The QR test uses Python with qrcode, Pillow, numpy and OpenCV to decode a sample label.
 
-Vercel builds the website from `apps/web` and serves only the checked static files in `dist`. The public site has no access to the local launcher, server, recording or saves. The offline copy is `apps/web/Solside.html`.
+Vercel builds the website from `apps/web` and serves the checked files in `dist` alongside the read-only `/api/ca` function. A fresh checkout runs without the edited video or the server’s watcher bundle. The public site has no access to the local launcher, original recording or saves. The offline copy is `apps/web/Solside.html`.
 
 </details>
 

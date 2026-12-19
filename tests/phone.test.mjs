@@ -152,18 +152,22 @@ test('the three sample screens agree with the local fixture without submitting a
     assert.equal(e.receipt('player', receipt.id).state, 'review');
   }
 });
-test('private player, tracking and recording stay outside static and standalone builds', () => {
+test('only the reviewed phone reel and poster may enter either build', () => {
   const dist = new URL('../apps/web/dist/', import.meta.url);
   const names = readdirSync(dist, { recursive: true });
-  assert.equal(
-    names.some((name) => /phone|track|drive|\.mp4/i.test(name)),
-    false,
-  );
+  const files = names.map(name => name.replaceAll('\\', '/'));
+  const reel = 'assets/phone.5bd356c2130cf88c.mp4';
+  const poster = 'assets/phone.10d53aae0bd1f7fb.webp';
+  assert.deepEqual(files.filter(name => /phone|track|drive|\.mp4/i.test(name)).sort(),
+    files.includes(reel) ? [poster, reel] : []);
   const published = names.filter((name) => /\.(?:html|css|js)$/.test(name));
   for (const name of [...published, '../Solside.html']) {
     assert.doesNotMatch(
       readFileSync(new URL(name, dist), 'utf8'),
-      /drive\.mp4|track\.json|study\.mjs|\/phone\/|data:video\/mp4/,
+      /drive\.mp4|track\.json|study\.mjs|\/phone\//,
     );
   }
+  const embedded = [...readFileSync(new URL('../Solside.html', dist), 'utf8')
+    .matchAll(/data:video\/mp4;base64,([A-Za-z0-9+/=]+)/g)].map(match => match[1]);
+  assert.deepEqual(embedded, files.includes(reel) ? [readFileSync(new URL(reel, dist), 'base64')] : []);
 });

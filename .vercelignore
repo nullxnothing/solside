@@ -1,4 +1,4 @@
-# Only the static site build belongs on Vercel.
+# Ship only the website inputs and the read-only CA function.
 /*
 !/apps
 /apps/*
@@ -8,6 +8,12 @@
 !/apps/web/src
 !/apps/web/assets/*
 !/apps/web/src/*
+!/apps/web/api
+!/apps/web/api/ca.js
+!/apps/web/server
+/apps/web/server/*
+!/apps/web/server/ca-runtime.cjs
+!/apps/web/server/ca-watch.bundle.cjs
 !/apps/web/build.cjs
 !/apps/web/check.cjs
 !/apps/web/package.json

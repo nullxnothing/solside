@@ -3,6 +3,9 @@ qa-output/
 render.cjs
 .render-*/
 dist/
+assets/phone.mp4
+assets/phone.webp
+server/ca-watch.bundle.cjs
 Solside.html
 .env
 .env.*

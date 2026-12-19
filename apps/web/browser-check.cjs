@@ -6,12 +6,23 @@ const path = require('node:path'),
   fs = require('node:fs');
 const sizes = [320, 375, 390, 430, 640, 720, 721, 768, 1024, 1280, 1440, 1920, 2560];
 (async () => {
-  const root = 'http://127.0.0.1:4173/';
+  const root = 'http://127.0.0.1:' + Number(process.env.SOLSIDE_PREVIEW_PORT || 4173) + '/';
   const browser = await chromium.launch(
     process.env.SOLSIDE_CHROME ? { executablePath: process.env.SOLSIDE_CHROME } : {},
   );
   fs.mkdirSync('qa-output', { recursive: true });
   try {
+    for (const w of [390, 1440]) {
+      const page = await browser.newPage({ viewport: { width: w, height: 844 } });
+      const ca = '1'.repeat(44);
+      await page.route('**/api/ca', route => route.fulfill({ json: { state: 'live', ca } }));
+      await page.goto(root);
+      await page.locator('#copy').waitFor({ state: 'visible', timeout: 4000 });
+      assert.equal(await page.locator('#copy').textContent(), ca);
+      assert.equal(await page.locator('#pump').getAttribute('href'), 'https://pump.fun/coin/' + ca);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.close();
+    }
     for (const w of sizes) {
       const page = await browser.newPage({
         viewport: { width: w, height: w < 700 ? 844 : w < 1024 ? 1024 : w < 1440 ? 768 : 900 },
@@ -46,13 +57,14 @@ const sizes = [320, 375, 390, 430, 640, 720, 721, 768, 1024, 1280, 1440, 1920, 2
       if ([1440, 390].includes(w))
         await page.screenshot({ path: 'qa-output/Solside-' + w + '.png', fullPage: true });
       if ([320, 390, 768, 1440].includes(w)) {
-        await page.locator('.outline').click();
+        await page.locator('[data-access]').click();
         assert(await page.locator('dialog').isVisible());
         await page.keyboard.press('Escape');
         assert(!(await page.locator('dialog').isVisible()));
-        assert(await page.locator('.outline').evaluate((el) => el === document.activeElement));
-        await page.locator('.outline').click();
-        await page.locator('dialog .primary').click();
+        assert(await page.locator('[data-access]').evaluate((el) => el === document.activeElement));
+        await page.locator('[data-access]').click();
+        assert.equal(await page.locator('dialog .primary').getAttribute('href'), 'https://github.com/nullxnothing/solside');
+        await page.locator('dialog a[href="#faq"]').click();
         assert(!(await page.locator('dialog').isVisible()));
         assert.equal(new URL(page.url()).hash, '#faq');
         await page.locator('.radio').click();
@@ -76,6 +88,19 @@ const sizes = [320, 375, 390, 430, 640, 720, 721, 768, 1024, 1280, 1440, 1920, 2
         assert(await page.locator('#view1').isVisible());
         await page.locator('summary').first().click();
         assert(await page.locator('details p').first().isVisible());
+        await page.locator('#tag').fill('bay');
+        await page.locator('#start').click();
+        for (let i = 0; i < 3; i++) {
+          const hint = (await page.locator('#cue').innerText()).toLowerCase();
+          const roads = page.locator('[data-road]');
+          const [a, b] = (await roads.allTextContents()).map(s => hint.lastIndexOf(s.toLowerCase()));
+          await roads.nth(a > b ? 0 : 1).click();
+        }
+        assert.match(await page.locator('#cue').innerText(), /^BAY finished in /);
+        assert.match(await page.locator('#caller').innerText(), /clean run/i);
+        assert.equal(await page.locator('.taken').count(), 3);
+        await page.locator('#start').click();
+        assert.equal(await page.locator('.taken').count(), 0);
         assert(await page.evaluate(() => document.getAnimations().length === 0));
       }
       assert.deepEqual(external, []);
@@ -111,7 +136,7 @@ const sizes = [320, 375, 390, 430, 640, 720, 721, 768, 1024, 1280, 1440, 1920, 2
       reducedMotion: 'reduce',
     });
     await zoom.goto(root);
-    await zoom.locator('.outline').focus();
+    await zoom.locator('[data-access]').focus();
     await zoom.keyboard.press('Enter');
     await zoom.keyboard.press('Escape');
     await zoom.locator('.primary').first().focus();
@@ -159,7 +184,7 @@ const sizes = [320, 375, 390, 430, 640, 720, 721, 768, 1024, 1280, 1440, 1920, 2
         const fits = await p.evaluate(
           () =>
             document.documentElement.scrollWidth <= innerWidth &&
-            [...document.querySelectorAll('.brand,.primary,.phone,.choices button,h1')].every(
+            [...document.querySelectorAll('.brand,.primary:not([hidden]),.phone,.choices button,h1')].every(
               (el) => el.scrollWidth <= el.clientWidth + 1,
             ),
         );
