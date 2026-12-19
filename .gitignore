@@ -6,6 +6,22 @@
 node_modules/
 *.log
 
+# Keep local release packages and game payloads out of source history.
+*.exe
+*.dll
+*.asi
+*.rpf
+*.zip
+*.dmp
+*.mp4
+*.sav
+*.sqlite*
+*.db
+/mods/
+/saves/
+/profiles/
+/releases/
+
 # Keep key material outside the workspace.
 .keys/
 keys/

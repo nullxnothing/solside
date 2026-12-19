@@ -1,0 +1,7 @@
+name = "Solside"
+lobby = "local"
+bind = "127.0.0.1"
+port = 7777
+max_players = 2
+experimental_players = false
+list_key_file = ""

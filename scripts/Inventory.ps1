@@ -4,9 +4,13 @@ $ErrorActionPreference = 'Stop'
 $private = Join-Path $PSScriptRoot '../.local'
 $roots = @(Get-Content -LiteralPath (Join-Path $private 'roots.txt') | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Container) })
 if (!$roots.Count) { throw 'No review roots' }
+$portable = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Solside/ReVIvedMP'
+if ((Test-Path -LiteralPath $portable -PathType Container) -and $portable -notin $roots) {
+    $roots += $portable
+}
 $out = Join-Path $private (Get-Date -Format 'yyyyMMdd-HHmmss')
 New-Item -ItemType Directory -Path $out | Out-Null
-$pattern = '(?i)gta[ -]?(vi|6)|vicewire|larp\b|g6mp|foxhound|victory|scarlett|revivedmp|vimp|vi-mp|sawgrass|sixng|vodka|veyra|sandbar|penthouse'
+$pattern = '(?i)gta[ -]?(vi|6)|vicewire|larp\b|g6mp|foxhound|victory|scarlett|revived(mp|-server|-launcher|-loadscreen)|vimp|vi-mp|sawgrass|sixng|vodka|veyra|sandbar|penthouse'
 function Get-SafeFlags([string]$Arguments) {
     # Names only. Include values only for known display settings.
     ([regex]::Matches($Arguments, '(?i)(?:^|\s)(-{1,2}(?:headless|nologo|noprofile|file|game|streamline|phone|armed|fullscreen|lowmemory|frames|fps|dlss|profile|windowstyle|B)\b(?:\s+(?:\d{1,3}|quality|performance|balanced|off)\b)?)') | ForEach-Object {$_.Groups[1].Value}) -join ' '
@@ -57,7 +61,8 @@ $inventory = foreach($file in $files) {
     $name = Split-Path $file -Leaf
     $role = switch -Regex ($name) {
         '^game_scarlett_master\.exe$' {'game';break}
-        '^(victory|vodka|scarlettport-runtime|larp|sixng|sandbar|g6mp-relay|vimp|revived-server|sawgrass|veyra|foxhound|vodka-launcher|sixng-gui)\.exe$' {'candidate';break}
+        '^revived-(launcher|server|loadscreen)\.exe$' {'multiplayer';break}
+        '^(victory|vodka|scarlettport-runtime|larp|sixng|sandbar|g6mp-relay|vimp|sawgrass|veyra|foxhound|vodka-launcher|sixng-gui)\.exe$' {'candidate';break}
         default {continue}
     }
     if(!$role){continue}

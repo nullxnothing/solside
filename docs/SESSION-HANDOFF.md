@@ -1,6 +1,23 @@
 # Solside handoff, December 18, 2026 (Denver)
 
-## Workspace and rollback
+## ReVIved-MP portable installation, December 18 (Denver)
+
+The owner selected ReVIved-MP and authorized private GitHub hosting for Solside. Use `main`. The previous local baseline remains at `handoff/local-baseline` (683dcf8). The older no-remote and rollback notes below describe that earlier checkout. Keep the package, absolute paths, inventory, phone video, credentials and address registry out of the private source repository.
+
+- [Install and verify](../README.md#revived-mp-for-windows) the pinned 0.1.173 release with Launcher 4.1.22. The [server](../configs/revived-server.toml) is configured for two seats on loopback. Game runtime remains unselected. Only the ReVIved client DLL is in the new mods folder. No game, launcher, relay, external listing, optional plugins, scheduled tasks, account or wallet connection were started. The profile and save folders are empty reservations. The client has never been pointed at them.
+- The before and after scans in `.local/20261218-180239` and `.local/20261218-181353` found the same 123 existing executable paths and digests, 107 links, six inaccessible areas and unchanged prior mod inventory. The new scan adds three executables including server SS-833664270C. See the local `revived.json` in the second scan for all eight installed files. No Penthouse directory was copied or linked.
+- The GitHub SHA-256 and all 31 member checksums matched. Defender custom scans of the ZIP and the installed folder exited 0. The launcher, load screen, client and server are unsigned. No release attestation was retrieved. Checksum equality does not establish software safety. The local `python -P -E .local/check-server.py` smoke test exited 0 using a fresh [Windows AppContainer](https://learn.microsoft.com/windows/win32/secauthz/implementing-an-appcontainer) without capabilities. The pinned server and config ran alone, with 11 observations of UDP 127.0.0.1 port 7777 and no other observed endpoint. The process and temporary profile were removed. Port 7777 was free and no ReVIved task or firewall rule was found afterward. Log in `.local/server-boundary.log`. No join or network gameplay was tested.
+- `heavy npm run inventory`, the installer with and without `-VerifyOnly`, JS syntax checks, both PowerShell parses, `heavy npm run build`, `heavy npm run test` (25 tests), `heavy npm run test:browser`, `heavy npm run test:phone` and `heavy npm run test:qr` exited 0. A repeat installation preserved all eight timestamps. Independent review caught missing archive path restrictions and partial staging cleanup. Both were addressed. Local, linked and UNC input cases are covered.
+
+### Graphics selection
+
+The [saved graphics settings](../configs/graphics.json) are planning inputs for a supported game runtime. No program currently applies them. The server has no graphics settings. The primary choice preserves the measured High Quality + FPS combination. On the RTX 5060, December 12 single-player 1080p DLSS Quality with 6× generation measured 1,044 rendered and 6,264 SDK output frames over 58.535 seconds (17.84 and 107.01 FPS). Performance 5× traded detail for 21.73 rendered and 108.63 SDK output FPS. Quality 5× lost generation for 178 presents. Three earlier December 6 Quality 6× diagnostic windows had 102.68–108.16 SDK output FPS. The more recent Penthouse VODKA Balanced 2× run has no comparable marked driving interval. Do not rank it from idle or menu samples.
+
+The private scorer `.local/score-rtx.py` uses the timed windows in each capture. Differences between consecutive SDK timestamps delimit the measured intervals. [BENCHMARKS](BENCHMARKS.csv) reports base present counts divided by elapsed seconds in Average FPS and output counts separately. No independent monitor FPS, latency, lows, multiplayer performance or clean client preset has been verified. Actual client testing still requires platform permission and a supported isolated pair. See [research](RESEARCH.md#revived-mp-follow-up-december-18-denver).
+
+Rollback requires no game restoration. Leave the portable folder unused or archive just the verified version directory, preserving any later changes. For the prior source use the retained local baseline in a clean checkout.
+
+## Original workspace and rollback
 
 The existing local Solside checkout started clean at 2c8635e on main with one worktree, three tracked files, a private address registry and a brand junction. No web or server project existed. Work is isolated on `handoff/local-baseline`. No remote, publication, funds, new account or game changes. Orca was unavailable. Local paths are in `.local/paths.md`.
 
@@ -58,7 +75,7 @@ Local verification on Node 24.22.3 and npm 12.2.0, exit 0 for each command below
 
 Independent visual review found no material defects. A second review identified two reliability issues. The preview now anchors files to its own directory and the worker rejects malformed joins. Neon had no credits, so both reviews ran through Codex. The two-client event trace is retained in `.local/test.log`. No separate lint or type project was supplied.
 
-## Runtime and prior evidence
+## Original runtime inventory and prior evidence
 
 **Selected runtime is none.** Windows 11 Pro build 26300, Ryzen 9 9950X (16 cores, 32 threads), about 61.3 GiB OS-visible RAM, RTX 5060 with 8,151 MiB reported VRAM, NVIDIA 621.40, 2560×1440. Free at scan was about 264 GiB on C and 17.7 GiB on D. Ubuntu and Docker WSL2 were stopped. Standard mounts would be /mnt/c and /mnt/d. No distro was started or cross-OS output reused.
 

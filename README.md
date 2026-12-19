@@ -21,6 +21,22 @@ heavy npm run test:qr
 
 Use the running lane if present. Otherwise the dev command builds and starts a loopback server. Rebuild after changes. Without lane, use `npm --prefix apps/web run dev`. The offline output is `apps/web/Solside.html`. Use an installed Playwright Chromium or set `SOLSIDE_CHROME` to its executable. The optional QR round trip uses the installed Python qrcode, Pillow, numpy and OpenCV. It never emits a usable deposit address.
 
+## ReVIved-MP for Windows
+
+The portable package is separate from the website and simulator. It has an unbound client, Launcher 4.1.22 and a two-seat server configuration for local testing. No game, mods from other installations, accounts, updater, public listing, firewall rule or scheduled task are installed. Leave the launcher unbound pending the [platform checks](docs/RESEARCH.md#permission-comes-first). The phone and economy fixtures stay out of this package.
+
+Use PowerShell 7.4+ from the checkout. On a fresh machine, download the [pinned upstream release](https://github.com/ReVIvedMP/ReVIved-MP/releases/tag/v0.1.173-l4.1.22) once. Skip the download if the file is present.
+
+```powershell
+gh release download v0.1.173-l4.1.22 --repo ReVIvedMP/ReVIved-MP --pattern ReVIved-0.1.173-L4.1.22-Multiplayer-Windows.zip --dir .local/releases
+pwsh -NoProfile -File scripts/Install-ReVIved.ps1
+pwsh -NoProfile -File scripts/Install-ReVIved.ps1 -VerifyOnly
+```
+
+The installer verifies the release and all package hashes, writes an allowlist under local app data in `Solside/ReVIvedMP/0.1.173-L4.1.22` and leaves downloaded executables marked as internet files. A previously installed version is checked without overwriting it. Verification expects a pristine folder, including empty profile and save directories. It does not start anything. Treat the unsigned binaries as untrusted.
+
+[Graphics](configs/graphics.json) records the RTX 5060 test choices for a future supported client. This is a Solside settings record. It has no effect on the launcher or GPU. [Benchmark evidence](docs/BENCHMARKS.csv) distinguishes renderer FPS from SDK output. See the [handoff](docs/SESSION-HANDOFF.md) for the isolated server test and remaining limits.
+
 ## Where to work
 
 - [Design selection](DESIGN.md) and [web system](apps/web/README.md). The static React source is under `apps/web/src`. Keep the supplied reference images untouched. Edit source, never the generated files.

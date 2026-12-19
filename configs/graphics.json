@@ -1,0 +1,12 @@
+{
+  "selected": "quality",
+  "output": [1920, 1080],
+  "renderCap": 30,
+  "memoryBudgetMB": 4800,
+  "limitedResidency": true,
+  "textureRoomPercent": 50,
+  "profiles": {
+    "quality": { "dlss": "quality", "frameMultiplier": 6, "fullscreen": true },
+    "performance": { "dlss": "performance", "frameMultiplier": 5, "fullscreen": false }
+  }
+}

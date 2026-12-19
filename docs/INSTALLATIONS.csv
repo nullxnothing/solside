@@ -14,3 +14,6 @@ SS-737017A9AD,VIctory 8GB,local only,unverified,local only,see private manifest,
 SS-B1E9BF3250,Foxhound MP,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Ghost experiment and prior logs
 SS-B5F23C1B10,LAN client,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Historical one-remote display limit
 SS-7EB61AAD21,LAN relay,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,No live game session verified
+SS-531435EEDB,ReVIved Launcher,local only,unbound,local only,none,4.1.22,ReVIved only,local only,2026-12-18,hash verified,Portable install only
+SS-C5FD3787BC,ReVIved load screen,local only,unbound,local only,none,0.1.173 package,none,local only,2026-12-18,hash verified,Not started
+SS-833664270C,ReVIved server,local only,unbound,local only,none,0.1.173 package,none,local only,2026-12-18,loopback bind verified,AppContainer test then stopped
