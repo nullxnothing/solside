@@ -1,0 +1,15 @@
+# Only the static site build belongs on Vercel.
+/*
+!/apps
+/apps/*
+!/apps/web
+/apps/web/*
+!/apps/web/assets
+!/apps/web/src
+!/apps/web/assets/*
+!/apps/web/src/*
+!/apps/web/build.cjs
+!/apps/web/check.cjs
+!/apps/web/package.json
+!/apps/web/package-lock.json
+!/apps/web/vercel.json

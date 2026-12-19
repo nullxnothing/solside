@@ -71,8 +71,8 @@ function Hero() {
           solside<span>.city</span>
         </h1>
         <p>
-          A concept for a multiplayer city. Explore the phone demo with a sample SOL balance, a trade
-          quote and a token draft.
+          We’re building a city where friends can drive together. Try the phone demo with a sample
+          balance, trade and token draft.
         </p>
         <a href="#phone" className="primary">
           Explore the phone
@@ -233,11 +233,15 @@ function Home() {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="theme-color" content="#0d0d0f" />
-        <title>Solside City | GTA VI Multiplayer</title>
+        <title>Solside City | Multiplayer project and phone demo</title>
         <meta
           name="description"
-          content="Explore the standalone phone demo for Solside, an independent multiplayer city concept."
+          content="Explore Solside’s multiplayer city project. Try the phone demo, listen to Solside FM and check when you can join."
         />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Solside City" />
+        <meta property="og:description" content="Try the phone demo and listen to Solside FM while the city is in development." />
+        <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href={mark} />
         <link
           rel="preload"

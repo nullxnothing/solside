@@ -18,6 +18,22 @@ test('ReVIved server is limited to a local two-seat test with no listing', async
   });
 });
 
+test('the launcher favourite and host use the same local server without selecting a game or save', async () => {
+  const launcher = await readFile(new URL('../configs/launcher.toml', import.meta.url), 'utf8');
+  const server = await readFile(new URL('../configs/revived-server.toml', import.meta.url), 'utf8');
+  const host = server.match(/^bind = (.+)$/m)[1];
+  const port = server.match(/^port = (.+)$/m)[1];
+  const local = server.match(/^lobby = (.+)$/m)[1];
+  const seats = server.match(/^max_players = (.+)$/m)[1];
+  const name = server.match(/^name = (.+)$/m)[1];
+  assert.deepEqual(launcher.trim().split(/\r?\n/).filter(Boolean), [
+    'host = ' + host, 'port = ' + port, 'update_auto = false',
+    '[[favourites]]', 'label = ' + name, 'host = ' + host, 'port = ' + port,
+    '[hosting]', 'name = ' + name, 'bind = ' + host, 'port = ' + port,
+    'lobby = ' + local, 'max_players = ' + seats,
+  ]);
+});
+
 test('only graphics values from the two measured profiles are retained', async () => {
   const profile = JSON.parse(await readFile(new URL('../configs/graphics.json', import.meta.url)));
   assert.deepEqual(profile, {

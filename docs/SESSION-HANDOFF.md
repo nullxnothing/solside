@@ -1,5 +1,13 @@
 # Solside handoff, December 18, 2026 (Denver)
 
+## First website release and launcher settings, December 18 (Denver)
+
+The owner requested the website at [solside.city](https://solside.city/) and deferred gameplay tests. The domain is verified on the alternate Vercel team. Use the checkout’s local Vercel binding with that team’s credential for this project only. The project is `solside`, root `apps/web`, Node 24, npm ci, build then site tests, publish `dist`. Start CLI deploys from the checkout root. Inspect `vercel deploy --dry --json` first. The initial preview used a 20-file web allowlist. Git builds use the private repository. Never publish the local preview server. Keep the repository address off the website.
+
+The [launcher template](../configs/launcher.toml) was copied into a previously absent ReVIved user profile. Its direct connection, favourite and host settings agree with the installed server at 127.0.0.1 port 7777. No save or game folder was selected. The profile follows [upstream settings](https://github.com/ReVIvedMP/ReVIved-MP/blob/main/launcher/src/config.rs) and [host options](https://github.com/ReVIvedMP/ReVIved-MP/blob/main/launcher/src/host.rs). The binary is newer. Verify the settings in the launcher during the next authorized test. No game integration or multiplayer session has been verified. Rollback by preserving and renaming the new launcher settings if unchanged. Never replace an existing user profile.
+
+The README leads with the public demo and keeps local setup in expandable sections. Run the existing tests and check the hosted HTML, share image, phone controls, and 404s for private resources. For rollback, restore the preceding verified website deployment or revert the web changes with a fresh reviewed commit. Deployment IDs and verification are recorded in work-map.
+
 ## ReVIved-MP portable installation, December 18 (Denver)
 
 The owner selected ReVIved-MP and authorized private GitHub hosting for Solside. Use `main`. The previous local baseline remains at `handoff/local-baseline` (683dcf8). The older no-remote and rollback notes below describe that earlier checkout. Keep the package, absolute paths, inventory, phone video, credentials and address registry out of the private source repository.

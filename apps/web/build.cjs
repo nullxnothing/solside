@@ -68,9 +68,17 @@ const resolveAssets = (source) =>
   });
 const sheet = publish('site.css', resolveAssets(css));
 const script = publish('enhance.js', js);
+const origin = 'https://solside.city/';
+const metadata = [
+  '<link rel="canonical" href="' + origin + '">',
+  '<meta property="og:url" content="' + origin + '">',
+  '<meta property="og:image" content="' + origin + files.get('assets/city-2172.webp') + '">',
+  '<meta property="og:image:alt" content="A gold coupe by the Solside waterfront at night">',
+].join('');
 fs.writeFileSync(
   'dist/index.html',
-  resolveAssets(html).replace('site.css', sheet).replace('enhance.js', script),
+  resolveAssets(html).replace('site.css', sheet).replace('enhance.js', script)
+    .replace('</head>', metadata + '</head>'),
 );
 // Retire only our old generated names after the new index is in place.
 for (const prefix of ['', 'assets/']) {

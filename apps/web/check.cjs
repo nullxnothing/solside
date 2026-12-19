@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const path = require('node:path');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const html = fs.readFileSync('dist/index.html', 'utf8');
@@ -32,8 +33,20 @@ assert(
 );
 assert.equal(resources.size, 9);
 assert(!/assets\/|src="enhance|href="site\./.test(offline));
-for (const page of [offline, html]) {
+const canonical = '<link rel="canonical" href="https://solside.city/">';
+assert(html.includes(canonical));
+const image = html.match(/property="og:image" content="https:\/\/solside\.city\/([^"]+)"/)?.[1];
+assert(image && resources.has(image) && image.startsWith('assets/city-2172.'));
+const shipped = fs.readdirSync('dist', { recursive: true, withFileTypes: true });
+for (const file of shipped) {
+  const relative = path.relative('dist', path.join(file.parentPath, file.name)).replaceAll('\\', '/');
+  assert(!file.isSymbolicLink() && (resources.has(relative) || relative === 'index.html' ||
+    (file.isDirectory() && relative === 'assets') || /^assets\/(Jersey10|IBMPlexMono|Inter)-OFL\.txt$/.test(relative)),
+    'Unexpected public file: ' + relative);
+}
+for (const page of [offline, html.replace(canonical, '')]) {
   assert(!/(src|href)="(?:https?:)?\/\//i.test(page));
+  assert(!/nullxnothing|github\.com|localhost|127\.0\.0\.1|\.local\/|launcher\.toml/i.test(page));
   assert(page.includes('In development') && page.includes('DEMO'));
   assert.equal(page.match(/data-tab="/g)?.length, 3);
   assert(!page.includes('$</button>'));

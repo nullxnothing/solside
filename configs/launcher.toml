@@ -1,0 +1,15 @@
+host = "127.0.0.1"
+port = 7777
+update_auto = false
+
+[[favourites]]
+label = "Solside"
+host = "127.0.0.1"
+port = 7777
+
+[hosting]
+name = "Solside"
+bind = "127.0.0.1"
+port = 7777
+lobby = "local"
+max_players = 2

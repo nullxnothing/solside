@@ -1,29 +1,76 @@
-# Solside
+# Solside City
 
-A private pre-launch city concept and an offline simulation lab. The [working preview](http://127.0.0.1:4173/) demonstrates a phone, access notice, FAQ and optional radio. No login, RPC, signer, game assets or executable launcher ship with the page.
+[![A gold coupe parked beside the Solside skyline at night](apps/web/assets/city-1620.webp)](https://solside.city/)
 
-The long-term journey is account, recoverable wallet, compatibility check, character, shared city and phone. These remain **separate experiments**. [Platform restrictions](docs/RESEARCH.md) rule out coupling this economy to a Rockstar mod under the reviewed terms. No domain, account, server, distribution right or release date is assumed.
+**[Explore the phone](https://solside.city/#phone)** · [solside.city](https://solside.city/) · [FAQ](https://solside.city/#faq)
 
-## Start on Windows
+Solside is an independent multiplayer city project for GTA VI. Picture picking up a friend, handing them the keys and riding along as they drive across town. Our first goal is for both players to see the same car, the same driver and the same street.
 
-Use native PowerShell 7 and Node 24 with npm. The root lock pins the test browser library. The website has the supplied independent lock. The shared lane reads the root lock to select npm.
+**The phone demo is open. The city is still in development.** You can try the website on a phone or computer. You don’t need a game download, account or wallet.
+
+## Take a one-minute tour
+
+1. **Open [solside.city](https://solside.city/).** Press **Solside FM** if you want music while you explore.
+2. **Choose Explore the phone.** In **Wallet**, a deposit of 2 SOL, 0.65 from Nova and a payment of 0.15 to Rio leave you with 2.50 SOL. SOL is the currency in this example.
+3. **Switch to Trade.** Compare the amount you’d pay with what you’d receive. The last line shows the fee.
+4. **Select Launch.** Read the draft for Bay Drive. The name and ticker stay on the screen.
+
+Everything marked **DEMO** uses sample data. Nothing moves money or creates a token. Nobody needs to send SOL or share a recovery phrase to get access.
+
+## Can I play with friends?
+
+There’s no public server or opening date yet. The **How to join** button on the site shows the current status. We’ll put confirmed instructions there.
+
+| What you might see | What it means |
+| --- | --- |
+| Phone on the website | An interactive preview you can use today. |
+| Phone in a driving clip | A private mockup over recorded gameplay. |
+| Solside in ReVIved-MP | A saved address for a local server on the same PC. Two players still need to join and verify that they see the same world. |
+
+The next test is a car ride. Two people try the driver’s door at once. One gets the wheel and the other takes the passenger seat. They swap seats, then one disconnects and comes back. Both players should still agree about who’s driving.
+
+Solside is a community project independent of Rockstar Games and Take-Two Interactive. The phone demo is separate from the multiplayer software. Read the [platform notes](docs/RESEARCH.md#permission-comes-first) before working on an integration.
+
+## Working on Solside
+
+The website is the easiest place to start. The rest of this guide is for people changing the project or preparing a local test.
+
+<a name="start-on-windows"></a>
+<details>
+<summary><strong>Run the website on your PC</strong></summary>
+
+Install Node.js 24 with npm. From the project folder in PowerShell, run these commands to install the website’s pinned dependencies and start it locally. On the shared workstation use the commands below instead.
 
 ```powershell
+npm --prefix apps/web ci
+npm --prefix apps/web run dev
+```
+
+Open [the local website](http://127.0.0.1:4173/). Press Ctrl+C in the terminal to stop it. If that address is already serving Solside, use the running copy. No multiplayer installation is required.
+
+On the shared workstation, use the machine’s `heavy` wrapper and check for an existing lane first.
+
+```powershell
+lane info solside
 heavy npm ci
 heavy npm --prefix apps/web ci
 heavy npm run build
-lane info solside
-lane dev solside
 heavy npm test
 heavy npm run test:browser
 heavy npm run test:qr
 ```
 
-Use the running lane if present. Otherwise the dev command builds and starts a loopback server. Rebuild after changes. Without lane, use `npm --prefix apps/web run dev`. The offline output is `apps/web/Solside.html`. Use an installed Playwright Chromium or set `SOLSIDE_CHROME` to its executable. The optional QR round trip uses the installed Python qrcode, Pillow, numpy and OpenCV. It never emits a usable deposit address.
+Start the shared preview with `lane dev solside` if needed. The browser checks use an installed Chromium or `SOLSIDE_CHROME`. The QR test uses Python with qrcode, Pillow, numpy and OpenCV to decode a sample label.
 
-## ReVIved-MP for Windows
+Vercel builds the website from `apps/web` and serves only the checked static files in `dist`. The public site has no access to the local launcher, server, recording or saves. The offline copy is `apps/web/Solside.html`.
 
-The portable package is separate from the website and simulator. It has an unbound client, Launcher 4.1.22 and a two-seat server configuration for local testing. No game, mods from other installations, accounts, updater, public listing, firewall rule or scheduled task are installed. Leave the launcher unbound pending the [platform checks](docs/RESEARCH.md#permission-comes-first). The phone and economy fixtures stay out of this package.
+</details>
+
+<a name="revived-mp-for-windows"></a>
+<details>
+<summary><strong>ReVIved-MP for Windows</strong></summary>
+
+The portable package is separate from the website and simulator. It includes Launcher 4.1.22 and a two-seat server for tests on one PC. No game, mods from other installations, accounts, updater, public listing, firewall rule or scheduled task are installed. Leave the game folder unset pending the [platform checks](docs/RESEARCH.md#permission-comes-first). The phone and economy fixtures stay out of this package.
 
 Use PowerShell 7.4+ from the checkout. On a fresh machine, download the [pinned upstream release](https://github.com/ReVIvedMP/ReVIved-MP/releases/tag/v0.1.173-l4.1.22) once. Skip the download if the file is present.
 
@@ -37,7 +84,13 @@ The installer verifies the release and all package hashes, writes an allowlist u
 
 [Graphics](configs/graphics.json) records the RTX 5060 test choices for a future supported client. This is a Solside settings record. It has no effect on the launcher or GPU. [Benchmark evidence](docs/BENCHMARKS.csv) distinguishes renderer FPS from SDK output. See the [handoff](docs/SESSION-HANDOFF.md) for the isolated server test and remaining limits.
 
-## Where to work
+The [saved server](configs/launcher.toml) points ReVIved’s join form and Solside favourite at the [local host](configs/revived-server.toml). The address `127.0.0.1` always means the computer you’re using. Friends on other PCs can’t join it. This file was installed separately on the development PC. Preserve any existing launcher settings elsewhere.
+
+</details>
+
+<a name="where-to-work"></a>
+<details>
+<summary><strong>Find the source code</strong></summary>
 
 - [Design selection](DESIGN.md) and [web system](apps/web/README.md). The static React source is under `apps/web/src`. Keep the supplied reference images untouched. Edit source, never the generated files.
 - [Runtime evidence and benchmark method](docs/SESSION-HANDOFF.md). The inventory template and benchmark sheet are in `docs`. Absolute paths, logs and full checksums stay locally under ignored `.local`.
@@ -45,18 +98,25 @@ The installer verifies the release and all package hashes, writes an allowlist u
 - [Launcher preflight](apps/launcher/verify.mjs), [multiplayer model](services/multiplayer/world.mjs) and [fixture economy](packages/economy/fixture.mjs) have independent tests. Nothing bridges the three.
 - [Continuing instructions](AGENTS.md) and [next milestone](docs/SESSION-HANDOFF.md).
 
-## Private phone preview
+</details>
 
-Open [Wallet](http://127.0.0.1:4173/phone/) or the [Home grid](http://127.0.0.1:4173/phone/?view=home) on the running lane. The middle row opens interactive mockups over a local gameplay recording. The other six icons are visual references. Return with **Home** or press the captured lower bezel. Click or tap a Solside tile, or move with arrows and select with Enter. Escape backs out. Standard gamepads use the D-pad or left stick and A/B. **Original** toggles the untouched capture, including the legacy icons. **Play clip** follows the hand, and **Close-up** enlarges the display. Home pauses on the measured selection frame.
+<a name="private-phone-preview"></a>
+<details>
+<summary><strong>Private phone preview</strong></summary>
+
+Open [Wallet](http://127.0.0.1:4173/phone/) or the [Home grid](http://127.0.0.1:4173/phone/?view=home) on the running lane. This view requires the original private recording. A fresh checkout only includes the website demo. The middle row opens interactive mockups over a local gameplay recording. The other six icons are visual references. Return with **Home** or press the captured lower bezel. Click or tap a Solside tile, or move with arrows and select with Enter. Escape backs out. Standard gamepads use the D-pad or left stick and A/B. **Original** toggles the untouched capture, including the legacy icons. **Play clip** follows the hand, and **Close-up** enlarges the display. Home pauses on the measured selection frame.
 
 The private reference and generated coordinates are ignored. With the original copy in `.local/phone/drive.mp4`, rebuild the track using `heavy py scripts/phone-track.py` with Python 3.11+, OpenCV and NumPy. The source location is recorded privately in `.local/paths.md`. Run `heavy npm run test:phone` against the lane with an H.264-capable Chromium. Local screenshots go to `.local/phone/check`. See [phone research](docs/RESEARCH.md#phone-fit-and-extension-options-december-18-denver) before considering any real runtime.
 
 The preview server checks the capture hash, serves only listed resources on loopback and prevents cross-origin embedding. Local processes can still read the clip while the server is running. Never tunnel this server. Share neither the recording nor the generated screenshots. The public build has no phone preview route.
 
-## Trust boundaries
+</details>
 
-A test coordinator grants one message channel per character to a dedicated worker. One authority owns positions, seats, vehicle ID and revisions. A client supplies an ordered action, never the identity to mutate. Only positions persist through a serialized checkpoint. Closing a channel revokes its lease. There is no external listener or client renderer. Use `$env:SOLSIDE_TEST_TRACE='1'` for a synthetic event trace from the tests.
+<details>
+<summary><strong>What the tests prove</strong></summary>
 
-The separate phone fixture binds one non-routable demo label to each test account. A single process retains the same review for an account and request ID. Confirming requires the original immutable review. Pending reservations prevent double use. A timeout keeps the reservation until an explicit outcome. Big changes to fees, recipient, asset or quote require a new review. The in-memory maps provide neither authentication nor crash recovery. No real addresses, credentials, signing libraries or game triggers are accepted.
+The [multiplayer tests](tests/world.test.mjs) send actions from two simulated players to a single worker. The worker tracks the car and its seats. A restart preserves positions and clears the seats. Set `$env:SOLSIDE_TEST_TRACE='1'` to inspect the event sequence.
 
-For a future permitted, standalone product, keep authentication, wallet ownership, character, inventory, game credits and observed chain balances distinct. The developer wallet and reserved mint are never player credentials. Require a durable unique provisioning record, provider reconciliation, authenticated owner confirmation, spending limits, simulation and replay protection. Require verified finality and matching balance changes before credit. No game event can release funds. Account recovery must revoke stale sessions and require new review. Keep the public page independent of this work.
+The [phone tests](tests/economy.test.mjs) use sample balances and receipts. They check repeated requests and interruptions without connecting to a payment provider. Keep signing, account credentials and personal wallet data out of the game, website and tests.
+
+</details>

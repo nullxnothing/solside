@@ -36,3 +36,5 @@ mint.json
 .env
 .env.*
 !.env.example
+
+.vercel

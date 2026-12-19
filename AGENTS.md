@@ -1,6 +1,6 @@
 # Solside working rules
 
-Read [the session handoff](docs/SESSION-HANDOFF.md), [design](DESIGN.md) and [research](docs/RESEARCH.md) first. The original staged START-HERE.md is retained locally. Preserve unrelated work and the local brand junction. No networked game integration, live accounts, signing, publishing or deployment is part of this baseline.
+Read [the session handoff](docs/SESSION-HANDOFF.md), [design](DESIGN.md) and [research](docs/RESEARCH.md) first. The original staged START-HERE.md is retained locally. Preserve unrelated work and the local brand junction. The owner authorized the public website at solside.city on December 18. Keep the repository private. Only the static output of apps/web belongs on Vercel. Future main pushes may publish website changes.
 
 - Treat every old shortcut, binary and save profile as untrusted and potentially shared. Never start the Vicewire phone shortcut. It has an armed flag. Do not auto-select a runtime, follow shared links, alter ACLs or use archived copies as proof of entitlement.
 - The owner selected ReVIved-MP and private source hosting on December 18. Keep the portable package separate. Never inherit Penthouse mods, saves, plugins or launch scripts. Follow the [package checks](README.md#revived-mp-for-windows). No launcher, game, relay, public server or persistent task starts during those checks. The game remains unselected.
