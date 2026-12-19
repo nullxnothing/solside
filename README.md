@@ -29,6 +29,14 @@ Use the running lane if present. Otherwise the dev command builds and starts a l
 - [Launcher preflight](apps/launcher/verify.mjs), [multiplayer model](services/multiplayer/world.mjs) and [fixture economy](packages/economy/fixture.mjs) have independent tests. Nothing bridges the three.
 - [Continuing instructions](AGENTS.md) and [next milestone](docs/SESSION-HANDOFF.md).
 
+## Private phone preview
+
+Open [the held phone](http://127.0.0.1:4173/phone/) on the running lane. The apps are interactive over a local gameplay recording. Use **Home** or press the captured lower bezel to see the three proposed tiles. Click or tap a tile, or move with arrows and select with Enter. Escape backs out. Standard gamepads use the D-pad or left stick and A/B. **Original** toggles the untouched capture. **Play clip** follows the hand, and **Close-up** enlarges the display. Home pauses on the measured selection frame.
+
+The private reference and generated coordinates are ignored. With the original copy in `.local/phone/drive.mp4`, rebuild the track using `heavy py scripts/phone-track.py` with Python 3.11+, OpenCV and NumPy. The source location is recorded privately in `.local/paths.md`. Run `heavy npm run test:phone` against the lane with an H.264-capable Chromium. Local screenshots go to `.local/phone/check`. See [phone research](docs/RESEARCH.md#phone-fit-and-extension-options-december-18-denver) before considering any real runtime.
+
+The preview server checks the capture hash, serves only listed resources on loopback and prevents cross-origin embedding. Local processes can still read the clip while the server is running. Never tunnel this server. Share neither the recording nor the generated screenshots. The public build has no phone preview route.
+
 ## Trust boundaries
 
 A test coordinator grants one message channel per character to a dedicated worker. One authority owns positions, seats, vehicle ID and revisions. A client supplies an ordered action, never the identity to mutate. Only positions persist through a serialized checkpoint. Closing a channel revokes its lease. There is no external listener or client renderer. Use `$env:SOLSIDE_TEST_TRACE='1'` for a synthetic event trace from the tests.

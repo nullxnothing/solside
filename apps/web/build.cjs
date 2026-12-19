@@ -25,7 +25,9 @@ try {
   fs.rmSync(render, { force: true });
   fs.rmdirSync(scratch);
 }
-const css = es.transformSync(get('src/site.css'), { loader: 'css', minify: true }).code;
+const css = es.transformSync(get('src/theme.css') + '\n' + get('src/site.css'), {
+  loader: 'css', minify: true,
+}).code;
 const js = es.transformSync(get('src/enhance.js'), {
   minify: true, target: 'es2020', format: 'iife',
 }).code;

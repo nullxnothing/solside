@@ -2,9 +2,15 @@
 
 direction: picked 2026-12-18 "Treat these as our visual foundation across the entire platform."
 
-Use the supplied [desktop](apps/web/review/Solside-1440.png) and [phone](apps/web/review/Solside-390.png) compositions. The [design system](apps/web/README.md) and [tokens](apps/web/src/site.css) apply to every surface. Local reference at http://127.0.0.1:4173/.
+Use the supplied [desktop](apps/web/review/Solside-1440.png) and [phone](apps/web/review/Solside-390.png) compositions. The [design system](apps/web/README.md) and [tokens](apps/web/src/theme.css) apply to every surface. Local reference at http://127.0.0.1:4173/.
 
 Keep the responsive gold coupe bottom right, selectable Jersey 10 title, Inter copy, IBM Plex Mono amounts and dark negative space. Use the 4px grid, 1440px cap, 12/8/4 columns and the reference 720px mobile breakpoint. Gold #FFDC60 on asphalt #0D0D0F, ivory #FFF7E2, body #CBC9C4. Use the supplied static list, user-started FM and reduced-motion overrides. Keep DEMO next to illustrative balances. Use text-only buttons and 12px minimum labels for the project accessibility floor.
+
+## Recorded phone study
+
+The owner requested “design them inside this actual phone so it feels natural” on December 18. Use the original held phone, frame 310 of the private in-car recording, as the composition reference. Keep the actual clock, temperature, bezel and hand. Only the three proposed apps and their labels change on Home. The ring follows one selection. Back returns to the last row or app. The original HUD is part of the recording.
+
+The new 345 × 603 CSS surface reserves the top 48 for the recorded status strip. At 2x the design raster is 690 × 1206. Keep the app foreground opaque, with the coupe, twin palms, dark palette, Inter, Jersey and Plex from the supplied site. Share the [sample rows](apps/web/src/pages.mjs) across both surfaces. Keep playback and comparison controls outside the footage. No new device frame, game logo, synthetic game data or public capture assets.
 
 ## Imagery and proof
 

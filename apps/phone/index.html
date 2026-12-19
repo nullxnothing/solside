@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Solside · Phone preview</title>
+    <link rel="icon" href="assets/twins.webp" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="study.css" />
+    <script type="module" src="study.mjs"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="wallet" viewBox="0 0 32 32">
+        <path
+          d="M4 10V8c0-1 1-2 2-2l16-3v7M28 15v-3c0-1-1-2-2-2H4v15c0 1 1 2 2 2h20c1 0 2-1 2-2v-3M29 15h-8a3.5 3.5 0 0 0 0 7h8z"
+        />
+      </symbol>
+      <symbol id="trade" viewBox="0 0 32 32">
+        <path d="M6 9v4m0 10v5M16 2v4m0 11v6m10-17v5m0 9v5" />
+        <path d="M4 13h4v10H4zM14 6h4v11h-4zM24 11h4v9h-4z" fill="currentColor" />
+      </symbol>
+      <symbol id="launch" viewBox="0 0 32 32">
+        <path
+          d="M9 17C13 9 20 3 29 3c0 10-6 16-14 20zm4-6H7l-4 6h6m12 2v6l-6 4v-6m-7-2-4 4m7-1-4 4"
+        />
+        <circle cx="21" cy="11" r="2" />
+      </symbol>
+    </svg>
+    <main aria-label="Solside apps on recorded gameplay">
+      <div id="scene" hidden>
+        <video aria-hidden="true" muted playsinline preload="none"></video>
+        <div id="screen">
+          <div id="home" hidden>
+            <div class="icons" aria-label="Solside apps">
+              <button data-open="0" aria-label="Open Wallet">
+                <svg aria-hidden="true"><use href="#wallet" /></svg>
+              </button>
+              <button data-open="1" aria-label="Open Trade">
+                <svg aria-hidden="true"><use href="#trade" /></svg>
+              </button>
+              <button data-open="2" aria-label="Open Launch">
+                <svg aria-hidden="true"><use href="#launch" /></svg>
+              </button>
+            </div>
+            <span id="caption"></span>
+          </div>
+          <section id="app" aria-labelledby="title">
+            <header>
+              <img src="assets/twins.webp" alt="Solside" width="48" height="48" />
+              <h1 id="title"></h1>
+              <span class="demo">DEMO</span>
+            </header>
+            <div id="content"></div>
+            <nav aria-label="Switch app">
+              <button data-open="0">
+                <svg aria-hidden="true"><use href="#wallet" /></svg>Wallet
+              </button>
+              <button data-open="1">
+                <svg aria-hidden="true"><use href="#trade" /></svg>Trade
+              </button>
+              <button data-open="2">
+                <svg aria-hidden="true"><use href="#launch" /></svg>Launch
+              </button>
+            </nav>
+          </section>
+          <button id="bezel" data-key="home" aria-label="Phone home button"></button>
+        </div>
+      </div>
+      <p id="status" role="status">Loading the phone capture…</p>
+      <span class="sr" role="status" id="announce"></span>
+    </main>
+    <footer>
+      <div class="brand">
+        <img src="assets/twins.webp" alt="" width="40" height="40" />Solside<span
+          >Recorded gameplay</span
+        >
+      </div>
+      <div class="tools" role="group" aria-label="Preview controls">
+        <button id="homeKey" disabled>Home</button>
+        <button id="play" disabled>Play clip</button>
+        <button id="compare" aria-pressed="false" disabled>Original</button>
+        <button id="close" aria-pressed="false" disabled>Close-up</button>
+      </div>
+      <div class="keys">
+        <span>Arrows move</span><span>Enter selects</span><span>Esc backs out</span>
+      </div>
+    </footer>
+  </body>
+</html>

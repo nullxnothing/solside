@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const http = require('node:http');
+const phone = require('../phone/preview.cjs');
 const path = require('node:path');
 const root = path.join(__dirname, 'dist');
 const port = Number(process.env.PORT ?? process.argv[3] ?? 4173);
@@ -19,12 +20,13 @@ http
     const route = file === '/' ? '/index.html' : file;
     if (
       !['127.0.0.1:' + port, 'localhost:' + port].includes(req.headers.host) ||
-      !allowed.test(route) ||
       !['HEAD', 'GET'].includes(req.method)
     ) {
       res.writeHead(404).end();
       return;
     }
+    if (route === '/phone' || route.startsWith('/phone/')) return phone(req, res, route);
+    if (!allowed.test(route)) return res.writeHead(404).end();
     fs.readFile(path.join(root, route), (err, data) => {
       if (err) {
         res.writeHead(404).end();
