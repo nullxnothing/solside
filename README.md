@@ -10,7 +10,13 @@ Solside is an independent multiplayer city project for GTA VI. Picture picking u
 
 ## Official $SIDE coin
 
-The address listed in an earlier version of this README is retired. Disregard it. [solside.city](https://solside.city/) will show the current $SIDE address and pump.fun link after the mint and creator are verified on Solana. You don’t need $SIDE to play.
+Solside’s official $SIDE mint address on Solana is
+
+`SoLsiSUb3D1PSVUvadrZeLmXt7qzsY3YH3JH4pzSt88`
+
+[View $SIDE on pump.fun](https://pump.fun/coin/SoLsiSUb3D1PSVUvadrZeLmXt7qzsY3YH3JH4pzSt88) · [Verify on Solana Explorer](https://explorer.solana.com/address/SoLsiSUb3D1PSVUvadrZeLmXt7qzsY3YH3JH4pzSt88) · [Check the live address](https://solside.city/)
+
+Disregard the retired address in older versions of this README. You don’t need $SIDE to play.
 
 ## Take a one-minute tour
 
