@@ -51,9 +51,11 @@ for (const file of shipped) {
     'Unexpected public file: ' + relative);
 }
 const repoLink = 'href="https://github.com/nullxnothing/solside"';
+const socialLink = 'href="https://x.com/solsidecity"';
 for (const source of [offline, html.replace(canonical, '')]) {
   assert(source.includes(repoLink));
-  const page = source.replace(repoLink, '');
+  assert.equal(source.split(socialLink).length - 1, 2);
+  const page = source.replace(repoLink, '').replaceAll(socialLink, '');
   assert(!/\s(src|href)="(?:https?:)?\/\//i.test(page));
   assert(!/nullxnothing|github\.com|localhost|127\.0\.0\.1|\.local\/|launcher\.toml/i.test(page));
   assert(page.includes('In development') && page.includes('DEMO'));

@@ -2,7 +2,7 @@
 
 [![A gold coupe parked beside the Solside skyline at night](apps/web/assets/city-1620.webp)](https://solside.city/)
 
-**[Try the solo getaway](https://solside.city/#getaway)** · [Watch the phone test](https://solside.city/) · [Explore the phone](https://solside.city/#phone) · [FAQ](https://solside.city/#faq)
+**[Try the solo getaway](https://solside.city/#getaway)** · [Watch the phone test](https://solside.city/) · [Explore the phone](https://solside.city/#phone) · [FAQ](https://solside.city/#faq) · [@solsidecity on X](https://x.com/solsidecity)
 
 Solside is an independent multiplayer city project for GTA VI. Picture picking up a friend, handing them the keys and riding along as they drive across town. Our first goal is for both players to see the same car, the same driver and the same street.
 

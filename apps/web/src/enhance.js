@@ -30,7 +30,7 @@ async function checkCoin() {
 if (location.protocol !== 'file:') checkCoin();
 else caStatus.textContent = 'Offline';
 function showMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
+  menu.ariaExpanded = open;
   nav.classList.toggle('open', open);
 }
 menu.onclick = () => {
@@ -136,9 +136,13 @@ const tabs = all('[data-tab]');
 const clip = q('video');
 if (clip) {
   const watch = q('#watch');
+  // Leave the poster clear. Restore native seeking, sound and fullscreen on play.
+  clip.controls = false;
+  clip.onclick = () => { if (!clip.controls) watch.click(); };
   const sync = () => {
+    clip.controls = !clip.ended;
     watch.lastElementChild.textContent = clip.paused ? 'Play footage' : 'Pause footage';
-    watch.setAttribute('aria-pressed', String(!clip.paused));
+    watch.ariaPressed = !clip.paused;
   };
   watch.onclick = () => {
     if (clip.paused) {
@@ -154,7 +158,7 @@ function activate(b) {
   tabs.forEach((t) => {
     const selected = t === b,
       screen = document.getElementById(t.getAttribute('aria-controls'));
-    t.setAttribute('aria-pressed', String(selected));
+    t.ariaPressed = selected;
     screen.hidden = !selected;
     screen.classList.toggle('changed', selected);
   });
@@ -259,8 +263,8 @@ function music() {
 }
 
 function setRadioStatus(on) {
-  radio.setAttribute('aria-pressed', String(on));
-  radio.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' Solside FM');
+  radio.ariaPressed = on;
+  radio.ariaLabel = (on ? 'Pause' : 'Play') + ' Solside FM';
 }
 async function sound(on) {
   const request = ++revision;

@@ -147,7 +147,8 @@ const sizes = [320, 375, 390, 430, 640, 720, 721, 768, 1024, 1280, 1440, 1920, 2
     await zoom.locator('summary').last().focus();
     await zoom.keyboard.press('Space');
     assert(await zoom.locator('details p').last().isVisible());
-    await zoom.locator('footer a').last().focus();
+    assert.equal(await zoom.locator('footer a[rel="noreferrer"]').getAttribute('href'), 'https://x.com/solsidecity');
+    await zoom.locator('footer a[href="#city"]').focus();
     await zoom.keyboard.press('Enter');
     assert.equal(new URL(zoom.url()).hash, '#city');
     assert(await zoom.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

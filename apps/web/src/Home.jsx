@@ -19,6 +19,7 @@ function Nav() {
           <a href="#getaway">Getaway</a>
           <a href="#phone">Phone demo</a>
           <a href="#faq">FAQ</a>
+          <a href="https://x.com/solsidecity" rel="noreferrer" aria-label="@solsidecity on X">@solsidecity</a>
         </nav>
         <div className="actions">
           <button className="outline" data-access="">
@@ -370,6 +371,7 @@ function Home() {
         <meta property="og:title" content="Solside City" />
         <meta property="og:description" content="Your coin bonds. Your phone rings. Follow Rio’s calls to the marina in Solside’s solo getaway demo." />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@solsidecity" />
         <link rel="icon" href={mark} />
         <link
           rel="preload"
@@ -396,7 +398,7 @@ function Home() {
           <div className="wrap">
             <Brand />
             <span>Independent multiplayer project</span>
-            <a href="#city">Back to top</a>
+            <a href="https://x.com/solsidecity" rel="noreferrer">@solsidecity on X</a>
           </div>
         </footer>
         <Access />
