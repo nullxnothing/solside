@@ -1,0 +1,4 @@
+Date,Installation ID,Configuration,Resolution,Graphics preset,Upscaling,Frame generation,Scenario,Duration seconds,Real clients,Bots,Average FPS,1% low FPS,0.1% low FPS,p99 frame ms,GPU percent,VRAM GB,Peak CPU core percent,RAM GB,Latency ms,Crashes,Sync issues,Log path,Warm-up seconds,Rendered reports,Median reported FPS,SDK intervals,SDK shown FPS,Input latency ms,Load seconds,Disconnects,Notes
+2026-11-27,historical,Vicewire proof,,,,unknown,renderer sample window,,,,,,,,,,,,,,,pc-renderer-samples.csv,,22,21,,,,,,Only two rows flagged during capture
+2026-11-29,historical,SM86 study,,,,enabled,21:21 UTC,118.303219,,,,,,,,,,,,,,renderer.csv + framegen.csv,,23,17.3,115,18.5,,,,SDK output only
+2026-11-29,historical,SM86 study,,,,enabled,21:23 UTC,49.481098,,,,,,,,,,,,,,renderer-following.csv + framegen-following.csv,,10,15.6,48,31,,,,No independent pacing measurement

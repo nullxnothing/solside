@@ -1,0 +1,41 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const html = fs.readFileSync('dist/index.html', 'utf8');
+const offline = fs.readFileSync('Solside.html', 'utf8');
+const assets = (source) =>
+  source.match(/(?:assets\/)?[\w-]+\.[a-f0-9]{16}\.(?:webp|woff2|css|js)/g) ?? [];
+const one = (ext) => {
+  const matches = assets(html).filter((file) => file.endsWith(ext));
+  assert.equal(matches.length, 1);
+  return matches[0];
+};
+const css = one('.css'),
+  js = one('.js');
+const resources = new Set([...assets(html), ...assets(fs.readFileSync('dist/' + css, 'utf8'))]);
+const sizes = new Map();
+for (const file of resources) {
+  const data = fs.readFileSync('dist/' + file);
+  assert.equal(createHash('sha256').update(data).digest('hex').slice(0, 16), file.split('.')[1]);
+  sizes.set(file, data.length);
+}
+const sum = (pattern) =>
+  [...sizes].reduce((n, [file, size]) => n + (pattern.test(file) ? size : 0), 0);
+const fonts = sum(/woff2$/);
+const bytes =
+  Buffer.byteLength(html) +
+  sum(/^(?!assets\/city-)/) +
+  Math.max(...[...sizes].map(([file, size]) => (file.startsWith('assets/city-') ? size : 0)));
+console.log({ bytes, js: sizes.get(js), css: sizes.get(css), fonts });
+assert(
+  bytes <= 300 * 1024 && sizes.get(js) <= 6144 && sizes.get(css) <= 16384 && fonts <= 48 * 1024,
+);
+assert.equal(resources.size, 9);
+assert(!/assets\/|src="enhance|href="site\./.test(offline));
+for (const page of [offline, html]) {
+  assert(!/(src|href)="(?:https?:)?\/\//i.test(page));
+  assert(page.includes('In development') && page.includes('DEMO'));
+  assert.equal(page.match(/data-tab="/g)?.length, 3);
+  assert(!page.includes('$</button>'));
+}
+console.log('Static build checks passed.');

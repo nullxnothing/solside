@@ -1,6 +1,10 @@
 # Local wallet metadata and unpublished artwork
 /addresses.json
 /brand/
+/.local/
+/.design/
+node_modules/
+*.log
 
 # Keep key material outside the workspace.
 .keys/

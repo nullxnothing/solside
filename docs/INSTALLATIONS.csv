@@ -1,0 +1,16 @@
+ID,Role,Absolute path,Game build,Executable SHA256,Compatibility layer and version,Multiplayer version,Mods,Save and config paths,Last test,Result,Notes
+SS-451788650E,Generated game,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Shared payload links (104)
+SS-1777545C90,RTX game,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Same executable digest as generated game
+SS-5FB0984B25,City Performance,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Profile data inaccessible
+SS-569F2689A4,Picture Quality,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Profile data inaccessible
+SS-66E3954550,RTX runtime,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Profile data inaccessible
+SS-30CE38C80E,Frame generation,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Same engine digest as Penthouse Engine
+SS-383054CE43,Penthouse Engine,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Two mod profiles include phone and hooks
+SS-E41F92FA14,Penthouse Performance,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Layer changelog 0.7.7
+SS-9C1FCA7BC6,Foxhound launcher,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,File version 0.8.3.5
+SS-EBE15D4322,Veyra launcher,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,File version 2.2.4
+SS-79DE03AF9E,SandBar Performance,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Unverified build
+SS-737017A9AD,VIctory 8GB,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Experimental profile
+SS-B1E9BF3250,Foxhound MP,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Ghost experiment and prior logs
+SS-B5F23C1B10,LAN client,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,Historical one-remote display limit
+SS-7EB61AAD21,LAN relay,local only,unverified,local only,see private manifest,unverified,files.csv,directories.txt,none,unselected,No live game session verified

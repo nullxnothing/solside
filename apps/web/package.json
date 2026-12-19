@@ -1,0 +1,21 @@
+{
+  "name": "solside-site",
+  "version": "0.1.0",
+  "description": "Local Solside phone concept and city introduction",
+  "private": true,
+  "scripts": {
+    "test": "node check.cjs",
+    "build": "node build.cjs",
+    "dev": "node build.cjs && node preview.cjs --port 4173",
+    "test:browser": "node browser-check.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

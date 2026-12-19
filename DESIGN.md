@@ -1,10 +1,14 @@
 # Solside
 
-direction: pending
+direction: picked 2026-12-18 "Treat these as our visual foundation across the entire platform."
+
+Use the supplied [desktop](apps/web/review/Solside-1440.png) and [phone](apps/web/review/Solside-390.png) compositions. The [design system](apps/web/README.md) and [tokens](apps/web/src/site.css) apply to every surface. Local reference at http://127.0.0.1:4173/.
+
+Keep the responsive gold coupe bottom right, selectable Jersey 10 title, Inter copy, IBM Plex Mono amounts and dark negative space. Use the 4px grid, 1440px cap, 12/8/4 columns and the reference 720px mobile breakpoint. Gold #FFDC60 on asphalt #0D0D0F, ivory #FFF7E2, body #CBC9C4. Use the supplied static list, user-started FM and reduced-motion overrides. Keep DEMO next to illustrative balances. Use text-only buttons and 12px minimum labels for the project accessibility floor.
 
 ## Imagery and proof
 
-On 2026-12-18 the owner approved [B · Sundown](brand/DEX-Screener/B-Sundown.png) and the [original car banner](brand/X/Solside-Banner.png) together with “perfect save those both to my downloads”. Use this pair for Solside. The website direction remains open.
+On 2026-12-18 the owner approved [B · Sundown](brand/DEX-Screener/B-Sundown.png) and the [original car banner](brand/X/Solside-Banner.png) together with “perfect save those both to my downloads”. Preserve this social pair. The subsequent website handoff uses twin palms provisionally on product surfaces. It does not replace the social selection. Retain the supplied coupe and palm alternatives privately.
 
 The single palm cuts through a stepped gold sunset on black with a red reflection. Use the [vector master](brand/Masters/B-Sundown.svg) for resizing or the [400 × 400 avatar](brand/X/B-Sundown.png) for X.
 
