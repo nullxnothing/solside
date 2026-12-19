@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
-import { project, framing, width, height } from '../apps/phone/projection.mjs';
+import { project, framing, width, height, lightSamples } from '../apps/phone/projection.mjs';
 import { initial, transition, gamepadKey, appCount } from '../apps/phone/controls.mjs';
 import { appBody } from '../apps/phone/views.mjs';
 import { pages } from '../apps/web/src/pages.mjs';
@@ -48,6 +48,23 @@ test('the projective transform pins all four corners at 345 x 603, including the
       [0, 0],
     ]),
   );
+});
+
+test('lighting comes from both wallpaper margins and follows the same perspective', () => {
+  const m = project([
+    [1072, 234],
+    [1462, 212],
+    [1490, 901],
+    [1079, 889],
+  ]);
+  const expected = [84, 132].flatMap((y) =>
+    [10, 335].map((x) => mapped(m, x, y).map((v) => Math.round(v) - 4)),
+  );
+  assert.deepEqual(lightSamples(m, 60, 96, 2), expected);
+  for (const [x, y] of lightSamples(project(corners), 176, 292, 4)) {
+    assert.ok(x + 8 <= 20 || x >= width - 20);
+    assert.ok(y >= 176 && y + 8 <= 468);
+  }
 });
 
 test('normal and close-up leave the measured glass inside the visible frame', () => {

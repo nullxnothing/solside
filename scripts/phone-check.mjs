@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
-import { project, framing, width, height } from '../apps/phone/projection.mjs';
+import { project, framing, width, height, lightSamples } from '../apps/phone/projection.mjs';
 
 const url = 'http://127.0.0.1:4173/phone/';
 const out = '.local/phone/check';
@@ -103,7 +103,7 @@ try {
         const main = document.querySelector('main').getBoundingClientRect();
         const bad = [
           ...document.querySelectorAll(
-            '#app,#content,.hero,.review,.details,.field,.row,nav,footer,button',
+            '#app,.pane,#content,.hero,.review,.details,.field,.row,nav,footer,button',
           ),
         ]
           .filter(
@@ -124,7 +124,41 @@ try {
       });
       assert.deepEqual(issues, [], w + ' ' + JSON.stringify(issues));
     }
+    // Compare the three tint maps with samples from the actual decoded frame.
+    // Pixel reads stay in the test. The player only draws into its canvases.
+    async function checkGlass(time) {
+      const m = project(track.frames[Math.round(time * track.fps) - track.start]);
+      const samples = [
+        lightSamples(m, 60, 96, 2),
+        lightSamples(m, 176, 292, 4),
+        lightSamples(m, 488, 72, 2),
+      ];
+      const result = await page.evaluate((points) => {
+        const film = document.querySelector('#film');
+        const scratch = document.createElement('canvas');
+        scratch.width = scratch.height = 1;
+        const ctx = scratch.getContext('2d', { willReadFrequently: true });
+        const nodes = Array.from(document.querySelectorAll('canvas.light'));
+        const rgb = [];
+        let difference = 0;
+        nodes.forEach((canvas, i) => {
+          const tint = canvas.getContext('2d').getImageData(0, 0, 2, canvas.height).data;
+          points[i].forEach(([x, y], j) => {
+            ctx.drawImage(film, x, y, 8, 8, 0, 0, 1, 1);
+            const ref = ctx.getImageData(0, 0, 1, 1).data;
+            for (let c = 0; c < 3; c++) {
+              rgb.push(tint[j * 4 + c]);
+              difference = Math.max(difference, Math.abs(tint[j * 4 + c] - ref[c]));
+            }
+          });
+        });
+        return { difference, range: Math.max(...rgb) - Math.min(...rgb), count: nodes.length };
+      }, samples);
+      assert.equal(result.count, 3);
+      assert.ok(result.range > 30 && result.difference < 12, JSON.stringify({ time, result }));
+    }
     await fit();
+    if (w === 1440) await checkGlass(15.5);
     assert.equal(await value('#title'), 'Wallet');
     assert.ok(
       await page.locator('video').evaluate((v) => v.paused && v.muted && v.currentTime === 15.5),
@@ -188,6 +222,7 @@ try {
         assert.ok(
           Math.abs(pos - track.frames[Math.round(time * track.fps) - track.start][0][0]) < 0.1,
         );
+        await checkGlass(time);
       }
       await click('#play');
       await page.waitForFunction(() => document.querySelector('video').currentTime < 6);
@@ -215,7 +250,9 @@ try {
       // Inspect just the new UI at the design raster, leaving the captured status strip clear.
       for (const [i, app] of ['wallet', 'trade', 'launch'].entries()) {
         const box = await page.evaluate((index) => {
-          document.querySelector('video').hidden = true;
+          document.querySelector('#film').hidden = true;
+          document.querySelectorAll('.light').forEach((el) => (el.hidden = true));
+          document.querySelector('#app').style.filter = 'none';
           document.querySelector('nav').children[index].click();
           document.querySelector('#scene').style.transform = 'none';
           const surface = document.querySelector('#screen');

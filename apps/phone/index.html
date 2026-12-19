@@ -29,7 +29,8 @@
     </svg>
     <main aria-label="Solside apps on recorded gameplay">
       <div id="scene" hidden>
-        <video aria-hidden="true" muted playsinline preload="none"></video>
+        <video hidden muted playsinline preload="none"></video>
+        <canvas id="film" width="1904" height="1040" aria-hidden="true"></canvas>
         <div id="screen">
           <div id="home" hidden>
             <div class="icons" aria-label="Solside apps">
@@ -46,13 +47,20 @@
             <span id="caption"></span>
           </div>
           <section id="app" aria-labelledby="title">
-            <header>
-              <img src="assets/twins.webp" alt="Solside" width="48" height="48" />
-              <h1 id="title"></h1>
-              <span class="demo">DEMO</span>
+            <header class="pane">
+              <div class="heading">
+                <img src="assets/twins.webp" alt="Solside" width="28" height="28" />
+                <h1 id="title"></h1>
+                <span class="demo">DEMO</span>
+              </div>
+              <div class="summary"><strong id="amount"></strong><span id="context"></span></div>
+              <canvas class="light" width="2" height="2" aria-hidden="true"></canvas>
             </header>
-            <div id="content"></div>
-            <nav aria-label="Switch app">
+            <div class="pane">
+              <div id="content"></div>
+              <canvas class="light" width="2" height="4" aria-hidden="true"></canvas>
+            </div>
+            <nav class="pane" aria-label="Switch app">
               <button data-open="0">
                 <svg aria-hidden="true"><use href="#wallet" /></svg>Wallet
               </button>
@@ -62,6 +70,7 @@
               <button data-open="2">
                 <svg aria-hidden="true"><use href="#launch" /></svg>Launch
               </button>
+              <canvas class="light" width="2" height="2" aria-hidden="true"></canvas>
             </nav>
           </section>
           <button id="bezel" data-key="home" aria-label="Phone home button"></button>

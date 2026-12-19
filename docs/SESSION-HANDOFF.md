@@ -28,6 +28,12 @@ December 18 checks after the update, all exit 0 on the Windows host described be
 
 For a phone-only rollback, stop the verified lane, preserve the working branch and use local revision `557dd1e` with a clean tree. That revision retains the previous public preview and simulations. Restart the lane there. No original game file needs restoring.
 
+### Phone appearance correction, December 18
+
+The first version at `6f32a7a` fit the glass corners but replaced every pixel below the status bar with a uniformly lit website panel. The owner found it looked pasted on. Retain the [new fit](../DESIGN.md#recorded-phone-study) on Wallet, Trade, Launch and their review screens. At 345 × 603 the header, body and navigation occupy y=60–156, 176–468 and 488–560. Leave the wallpaper strips between them untouched. The three panes take 16 color samples from unobstructed side margins. The recorded frame, colors and transform now update in one paint. A pending seek holds the previous pair until a decoded frame is ready. Standalone raster checks omit the footage and color layer.
+
+The private comparisons are `.local/phone/glass-before.png`, `glass-reference.png` and `glass-after.png`. Full design check on the study exited 0, no locked findings, report in `.design/review/2026-12-19T00-40-34-585Z`. The Inter advisory stays subordinate to the picked type. Syntax checks, `heavy npm run build`, `heavy npm test` (22 tests), `heavy npm run test:phone` (seven sizes, color checks on five frames) and `heavy npm run test:browser` (13 widths) all exited 0. The light estimate is specific to this recording. It cannot prove engine shading, physical display latency or game compatibility.
+
 ## Verification
 
 All 54 entries in the supplied checksum list matched. In a disposable copy, `heavy npm ci`, `heavy npm run build`, `heavy npm test` and `heavy node browser-check.cjs` exited 0. The rebuilt standalone file matched the staged HTML by SHA-256. Browser rasterization differed slightly from the supplied PNGs. The originals were preserved.

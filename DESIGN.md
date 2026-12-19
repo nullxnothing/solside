@@ -10,7 +10,9 @@ Keep the responsive gold coupe bottom right, selectable Jersey 10 title, Inter c
 
 The owner requested “design them inside this actual phone so it feels natural” on December 18. Use the original held phone, frame 310 of the private in-car recording, as the composition reference. Keep the actual clock, temperature, bezel and hand. Only the three proposed apps and their labels change on Home. The ring follows one selection. Back returns to the last row or app. The original HUD is part of the recording.
 
-The new 345 × 603 CSS surface reserves the top 48 for the recorded status strip. At 2x the design raster is 690 × 1206. Keep the app foreground opaque, with the coupe, twin palms, dark palette, Inter, Jersey and Plex from the supplied site. Share the [sample rows](apps/web/src/pages.mjs) across both surfaces. Keep playback and comparison controls outside the footage. No new device frame, game logo, synthetic game data or public capture assets.
+The 345 × 603 CSS surface keeps the recorded status strip. At 2x the design raster is 690 × 1206. Use the coupe, twin palms, dark palette, Inter, Jersey and Plex from the supplied site. Share the [sample rows](apps/web/src/pages.mjs) across both surfaces. Keep playback and comparison controls outside the footage. No new device frame, game logo, synthetic game data or public capture assets.
+
+On 2026-12-18 the owner said the edge-to-edge black app looked “pasted over the phone”. Keep the original wallpaper visible around the notification, grid and caption areas. Respect the measured 20px side insets, rounded corners, softer type and single warm selection ring. Mask the old icons completely. Sample unobstructed wallpaper for the tint on each frame. Verify both the paused close-up and moving handset against Original. Static alignment alone is insufficient.
 
 ## Imagery and proof
 

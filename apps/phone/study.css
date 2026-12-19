@@ -77,7 +77,7 @@ main {
 }
 #scene,
 #screen,
-video,
+#film,
 #app,
 #home {
   position: absolute;
@@ -85,7 +85,7 @@ video,
   transform-origin: 0 0;
 }
 #scene,
-video {
+#film {
   width: 1904px;
   height: 1040px;
 }
@@ -97,13 +97,39 @@ video {
   height: 603px;
   pointer-events: auto;
 }
+/* Keep the same clear bands around the reminder, icon grid and caption. */
 #app {
-  top: 48px;
+  inset: 60px var(--s20) auto;
   display: grid;
-  grid-template-rows: 64px 411px 80px;
+  grid-template-rows: 96px 292px 72px;
+  gap: var(--s20);
+  filter: blur(0.38px);
+  --on-glass: #fff8da;
+  --focus: #fff5cd;
+  --phone-type: 21px;
+  --phone-title: 24px;
+  color: var(--on-glass);
+}
+.pane {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--s16);
   background: var(--ink);
 }
-header,
+.light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.24;
+  pointer-events: none;
+}
+header .light,
+nav .light {
+  opacity: 0.29;
+}
+.heading,
+.summary,
 nav,
 .row,
 .field,
@@ -115,13 +141,13 @@ footer,
   align-items: center;
 }
 header {
-  gap: var(--s8);
-  padding: 0 var(--s24) 0 var(--s16);
-  background: var(--panel);
+  padding: var(--s12) var(--s16) var(--s8);
+}
+.heading {
+  gap: var(--s12);
 }
 header img {
-  width: var(--s44);
-  height: var(--s44);
+  border-radius: 50%;
 }
 header img,
 .brand img {
@@ -136,107 +162,95 @@ ul {
   margin: 0;
 }
 h1 {
-  font: 400 var(--s44) / 1 var(--display);
+  font: 700 var(--phone-title) / 1 var(--body);
 }
 .demo {
   color: var(--gold);
-  font: 600 var(--s20) / 1 var(--mono);
+  font: 600 var(--s16) / 1 var(--mono);
   margin-left: auto;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
-.hero {
-  height: 184px;
-  padding: var(--s12) var(--s20);
-  background: url(assets/city-1080.webp) right bottom / auto 120px no-repeat;
+.summary {
+  justify-content: space-between;
+  margin-top: var(--s4);
+  font-size: 18px;
 }
-.hero p,
-.label {
-  font-size: var(--s20);
-  color: var(--copy);
-  font-weight: 600;
-}
-h2 {
-  font: 400 68px/0.94 var(--display);
-  letter-spacing: -0.01em;
+#amount {
+  font: 400 var(--s44) / 1 var(--display);
   color: var(--gold);
 }
-h2 span {
-  font-size: var(--s40);
-  margin-left: var(--s8);
+#content {
+  height: 100%;
 }
-.label {
-  margin: var(--s12) var(--s20) var(--s8);
+.hero {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s16);
+  background: url(assets/city-1080.webp) right bottom / auto 96px no-repeat;
+  font-size: var(--phone-title);
+  letter-spacing: -0.025em;
 }
 ul {
-  padding: 0 var(--s8);
+  padding: var(--s8);
   list-style: none;
 }
 .row {
   justify-content: space-between;
-  gap: var(--s12);
+  gap: var(--s8);
   padding: 0 var(--s12);
   width: 100%;
   height: 60px;
-  font-size: 22px;
+  font-size: var(--phone-type);
   font-weight: 600;
-  border-bottom: 1px solid var(--line);
-  border-radius: var(--s4);
+  border-radius: var(--s16);
 }
-.row span:first-of-type {
-  margin-right: auto;
-}
-.row b {
-  font: 600 22px/1 var(--mono);
+.row b,
+dd {
+  font: 600 var(--phone-type) / 1 var(--mono);
   letter-spacing: -0.045em;
 }
 .row.selected,
-.row:hover {
-  outline: 3px solid var(--gold);
-  outline-offset: -3px;
-  background: #272421;
-  color: var(--paper);
-}
-.row:active {
-  background: var(--steel);
-}
 .row:focus-visible {
-  outline-color: var(--paper);
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  background: #373527;
+}
+.row:hover,
+.row:active {
+  background: #454435;
+  color: var(--on-glass);
 }
 .plus {
   color: var(--gold);
 }
 .minus {
-  color: #ff9280;
+  color: #ffa68c;
 }
 .field {
-  min-height: var(--s44);
+  min-height: 40px;
   justify-content: space-between;
   gap: var(--s8);
-  font-size: 22px;
+  font-size: var(--phone-type);
 }
-dt {
-  color: var(--copy);
-}
-dd {
-  font: 600 22px/1 var(--mono);
-  letter-spacing: -0.04em;
-}
-.details {
-  padding: var(--s8) var(--s20) var(--s16);
-  height: 227px;
+.details,
+.review {
+  padding: var(--s8) var(--s16) var(--s12);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
+.details {
+  height: 196px;
+}
 .action {
-  display: block;
   background: var(--gold);
   color: var(--ink);
   width: 100%;
-  height: 60px;
-  font-size: 22px;
+  height: 48px;
+  font-size: var(--phone-type);
   font-weight: 700;
-  border-radius: var(--s8);
+  border-radius: var(--s24);
 }
 .action:hover {
   background: var(--hover);
@@ -244,65 +258,57 @@ dd {
 }
 .action:focus-visible {
   outline-color: var(--ink);
-  outline-offset: -8px;
+  outline-offset: -6px;
 }
 .action:active {
   background: var(--paper);
 }
 .review {
-  padding: var(--s20);
+  padding-top: var(--s16);
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 .review h2 {
-  font-size: 60px;
-  margin-top: var(--s12);
-}
-.review .field {
-  min-height: 52px;
-  border-bottom: 1px solid var(--line);
+  font: 400 var(--s48) / 1 var(--display);
+  color: var(--gold);
 }
 .review p {
-  color: var(--copy);
-  font-size: var(--s20);
+  font-size: var(--phone-type);
+  font-weight: 600;
 }
-nav {
-  border-top: 2px solid var(--line);
-  background: var(--panel);
+nav.pane {
+  border-radius: var(--s36);
+  padding: var(--s4) var(--s8);
 }
 nav button {
   flex: 1;
   height: 100%;
   font-weight: 600;
-  font-size: var(--s20);
-  color: var(--copy);
+  font-size: 18px;
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: var(--s8);
-  position: relative;
+  gap: var(--s4);
+  border-radius: var(--s32);
+}
+nav button svg {
+  width: var(--s24);
+  height: var(--s24);
 }
 nav button[aria-current] {
   color: var(--gold);
+  background: #333223;
 }
-nav button[aria-current]::before {
-  content: '';
-  background: var(--gold);
-  height: var(--s4);
-  width: var(--s48);
-  position: absolute;
-  top: 0;
-  left: calc(50% - var(--s24));
+@media (hover: hover) {
+  nav button:hover {
+    background: #474636;
+    color: var(--paper);
+  }
 }
-nav button:hover,
 nav button:active {
-  background: var(--steel);
+  background: #474636;
   color: var(--paper);
 }
-/* Measured positions in the recording. Light falloff keeps the apps on the glass. */
-#screen {
+#home {
   filter: brightness(0.95) contrast(0.94);
 }
 .icons {

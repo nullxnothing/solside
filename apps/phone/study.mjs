@@ -1,10 +1,14 @@
 import { appBody } from './views.mjs';
 import { pages } from './pages.mjs';
-import { framing, project } from './projection.mjs';
+import { framing, project, lightSamples } from './projection.mjs';
 import { initial, transition, gamepadKey } from './controls.mjs';
 
 const get = (id) => document.getElementById(id);
 const video = document.querySelector('video');
+const film = get('film').getContext('2d', { alpha: false });
+const lights = Array.from(document.querySelectorAll('.light'), (surface) =>
+  surface.getContext('2d', { alpha: false }),
+);
 const viewport = document.querySelector('main');
 const scene = get('scene'),
   screen = get('screen'),
@@ -16,7 +20,8 @@ const play = get('play'),
 const toolbar = [play, compare, close, home];
 let state = initial,
   track,
-  matrices,
+  frames,
+  displayed = -1,
   zoom = false,
   ready = false;
 const sampleTime = () => track.anchor / track.fps;
@@ -30,15 +35,34 @@ new ResizeObserver(resize).observe(viewport);
 
 // The underlying recording cycles through different highlighted icons.
 // Pause on a single known home selection whenever the icon row is visible.
-function align(time) {
+function visibility() {
+  screen.hidden =
+    state.original || !frames[displayed] || (isHome() && displayed + track.start !== track.anchor);
+}
+
+// Present the actual frame and its matching controls in a single browser paint.
+// Only the outer margins feed the tint, so no old icons bleed through.
+function present(time) {
+  if (video.seeking || video.readyState < 2) return;
   const index = Math.round(time * track.fps) - track.start;
-  const matrix = matrices[index];
-  screen.hidden = state.original || !matrix || (isHome() && index + track.start !== track.anchor);
-  if (matrix) screen.style.transform = matrix;
+  if (index === displayed) return;
+  const view = frames[index];
+  if (!view) return;
+  film.drawImage(video, 0, 0);
+  screen.style.transform = view.matrix;
+  for (let i = 0; i < lights.length; i++) {
+    const samples = view.panes[i];
+    for (let j = 0; j < samples.length; j++) {
+      const [x, y] = samples[j];
+      lights[i].drawImage(film.canvas, x, y, 8, 8, j % 2, Math.floor(j / 2), 1, 1);
+    }
+  }
+  displayed = index;
+  visibility();
 }
 function frame(_, meta) {
   if (!ready) return;
-  align(meta.mediaTime);
+  present(meta.mediaTime);
   if (meta.mediaTime * track.fps >= track.start + track.frames.length - 1 && !video.paused) {
     video.currentTime = track.start / track.fps;
   }
@@ -60,6 +84,8 @@ function paint(focus = false) {
   get('home').hidden = !onHome;
   get('bezel').hidden = onHome || zoom;
   get('title').textContent = page.title;
+  get('amount').textContent = state.app === 1 ? 'SOL / BAY' : page.big;
+  get('context').textContent = ['Available', 'Market', 'Token name'][state.app];
   get('caption').textContent = page.title;
   for (const button of screen.querySelectorAll('[data-open]')) {
     if (Number(button.dataset.open) === state.app) button.setAttribute('aria-current', 'true');
@@ -70,7 +96,7 @@ function paint(focus = false) {
   compare.setAttribute('aria-pressed', String(state.original));
   home.textContent = onHome ? 'Open app' : 'Home';
   play.disabled = onHome;
-  align(video.currentTime);
+  visibility();
   get('announce').textContent = state.original
     ? 'Original recording'
     : (onHome ? 'Home, selected ' : '') +
@@ -185,7 +211,6 @@ async function start() {
   const response = await fetch('track.json');
   if (!response.ok) throw Error('Missing track');
   track = await response.json();
-  matrices = track.frames.map((q) => 'matrix3d(' + project(q).join(',') + ')');
   await new Promise((resolve, reject) => {
     video.onerror = reject;
     video.onloadedmetadata = () => (video.currentTime = sampleTime());
@@ -197,13 +222,26 @@ async function start() {
   video.onerror = fail;
   if (!video.requestVideoFrameCallback || video.videoWidth !== 1904 || video.videoHeight !== 1040)
     throw Error('Unsupported capture');
+  if (!film || lights.includes(null)) throw Error('Canvas unavailable');
   ready = true;
   get('status').hidden = true;
   toolbar.forEach((b) => (b.disabled = false));
   scene.hidden = false;
+  const panes = lights.map(({ canvas }) => {
+    const pane = canvas.parentElement;
+    return [pane.offsetTop + get('app').offsetTop, pane.offsetHeight, canvas.height];
+  });
+  frames = track.frames.map((q) => {
+    const m = project(q);
+    return {
+      matrix: 'matrix3d(' + m.join(',') + ')',
+      panes: panes.map(([top, span, rows]) => lightSamples(m, top, span, rows)),
+    };
+  });
   resize();
+  present(video.currentTime);
   paint();
-  video.onseeked = () => align(video.currentTime);
+  video.onseeked = () => present(video.currentTime);
   video.requestVideoFrameCallback(frame);
   connect();
 }

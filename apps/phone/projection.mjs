@@ -34,6 +34,22 @@ export function project([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
   ];
 }
 
+// Precompute small sampling windows in the uncovered wallpaper beside each pane.
+// The coordinates are in the same projected space as the controls.
+export function lightSamples(m, top, span, rows) {
+  const samples = [];
+  for (let row = 0; row < rows; row++) {
+    const y = top + ((row + 0.5) * span) / rows;
+    for (const x of [10, width - 10]) {
+      const w = m[3] * x + m[7] * y + 1;
+      const u = (m[0] * x + m[4] * y + m[12]) / w;
+      const v = (m[1] * x + m[5] * y + m[13]) / w;
+      samples.push([Math.round(u) - 4, Math.round(v) - 4]);
+    }
+  }
+  return samples;
+}
+
 export function framing(width, height, close) {
   // Preserve both HUD corners in landscape. Portrait follows the hand.
   if (!close && width / height >= 1.48) {

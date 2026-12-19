@@ -11,12 +11,7 @@ function fields(rows) {
   );
 }
 const action = (label) => '<button class="action" data-key="select">' + label + '</button>';
-const hero = (label, amount) =>
-  '<div class="hero"><p>' +
-  label +
-  '</p><h2>' +
-  amount.replace(' SOL', '<span>SOL</span>') +
-  '</h2></div>';
+const hero = (label) => '<h2 class="hero">' + label + '</h2>';
 function review(state, page) {
   let title, amount, rows, back;
   if (state.app === 0) {
@@ -55,7 +50,6 @@ function review(state, page) {
     amount +
     '</h2></div>' +
     fields(rows) +
-    '<p>Demo only. Nothing is sent.</p>' +
     action(back) +
     '</div>'
   );
@@ -78,17 +72,10 @@ export function appBody(state, page) {
           '</b></button></li>',
       )
       .join('');
-    return (
-      hero(page.tag, page.big) +
-      '<p class="label">' +
-      page.list +
-      '</p><ul aria-label="Activity">' +
-      list +
-      '</ul>'
-    );
+    return hero(page.list) + '<ul aria-label="Activity">' + list + '</ul>';
   }
   return (
-    hero(page.tag, page.big) +
+    hero(state.app === 1 ? 'Quote' : 'Draft') +
     '<div class="details">' +
     fields(page.rows.map(([, name, value]) => [name, value])) +
     action(state.app === 1 ? 'Review swap' : 'Review draft') +
